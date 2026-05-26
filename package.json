@@ -30,6 +30,7 @@
     "@vuepic/vue-datepicker": "^11.0.3",
     "axios": "^1.12.2",
     "browser-image-compression": "^2.0.2",
+    "nprogress": "^0.2.0",
     "pinia": "^3.0.3",
     "primeicons": "^7.0.0",
     "primevue": "^4.4.1",
@@ -46,6 +47,7 @@
   "devDependencies": {
     "@types/google.maps": "^3.58.1",
     "@types/node": "^24.5.2",
+    "@types/nprogress": "^0.2.3",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.8.1",
     "sass": "^1.93.2",

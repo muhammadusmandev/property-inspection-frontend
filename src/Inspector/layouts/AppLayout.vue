@@ -1,4 +1,5 @@
 <template>
+  <!-- <FullPageSpinnerLoader ref="bootstrapping" spinnerSize="medium" spinnerBgColor="#202020" spinnerColor="#ffffff" /> -->
   <div id="appContainer">
     <AppSidebar />
     <div class="wrapper d-flex flex-column min-vh-100">
@@ -9,7 +10,6 @@
             <AppBreadcrumb />
           </CContainer>
           <div class="body-card">
-            <FullPageSpinnerLoader ref="loader" spinnerSize="medium" spinnerBgColor="#202020" spinnerColor="#ffffff" />
             <router-view />
           </div>
         </CContainer>
@@ -22,6 +22,7 @@
 <script>
   import { ref, onMounted, defineComponent } from 'vue'
   import { CContainer } from '@coreui/vue'
+  import { useAuthStore } from '@/stores/auth'
   import { FullPageSpinnerLoader } from '@/components/General/Loader.vue'
   import AppHeader from '@/components/CoreUI/AppHeader.vue'
   import AppFooter from '@/components/CoreUI/AppFooter.vue'
@@ -30,25 +31,33 @@
 
   export default defineComponent({
     components: { FullPageSpinnerLoader, AppHeader, AppFooter, AppSidebar, AppBreadcrumb, CContainer },
+
     setup() {
-      // Todo: Create composable for delay variants according to page rendering
-      const loader = ref(null);
+      // const bootstrapping = ref(true)
 
-      function hideWithDelay() {
-        setTimeout(() => {
-          loader.value?.hideLoader()
-        }, 2000)
-      }
+      // onMounted(async () => {
+      //   try {
+      //     await initializeApplication()
+      //   } finally {
+      //     setTimeout(() => {
+      //       bootstrapping.value?.hideLoader()
+      //     }, 2000)
+      //   }
+      // })
 
-      onMounted(() => {
-        if (document.readyState === 'complete') {
-          hideWithDelay()
-        } else {
-          window.addEventListener('load', () => hideWithDelay());
-        }
-      });
+      // async function initializeApplication() {
+      //   const authStore = useAuthStore()
 
-      return { loader };
+      //   if (!authStore.checkAuth) {
+      //     authStore.restoreAuthData()
+      //   }
+
+      //   authStore.checkTokenExpiry()
+      // }
+
+      // return {
+      //   bootstrapping
+      // }
     }
   });
 </script>

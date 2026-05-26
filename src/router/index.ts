@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 import { useAuthStore } from '@/stores/auth'
 import { useSubscriptionStore } from '@/stores/subscription'
 import inspectorRoutes from '@/inspector/router'
@@ -12,7 +14,13 @@ const router = createRouter({
   routes
 })
 
+NProgress.configure({
+  showSpinner: false,
+  trickleSpeed: 100
+})
+
 router.beforeEach(async (to, from, next) => {
+  NProgress.start()
   const authStore = useAuthStore()
   const subscription = useSubscriptionStore()
   
@@ -51,6 +59,14 @@ router.beforeEach(async (to, from, next) => {
   }
 
   next()
+})
+
+router.afterEach(() => {
+  NProgress.done()
+})
+
+router.onError(() => {
+  NProgress.done()
 })
 
 export default router
