@@ -1,4 +1,10 @@
 <template>
+  <!---- Reports Listing Skeleton ---->
+  <PageHeaderSkeleton v-if="loading" />
+  <SearchFiltersSkeleton v-if="loading" />
+  <DataTableSkeleton v-if="loading" />
+  
+  <!---- Real Content ---->
   <div class="datatable-container">
       <div class="datatable-header-top row align-items-center justify-between">
           <div class="page-heading col-md-6">
@@ -132,6 +138,9 @@
   import CreateReport from '@/components/Modals/CreateReport.vue'
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
+  import PageHeaderSkeleton from '@/components/Skeletons/Common/PageHeaderSkeleton.vue'
+  import SearchFiltersSkeleton from '@/components/Skeletons/Common/SearchFiltersSkeleton.vue'
+  import DataTableSkeleton from '@/components/Skeletons/Common/DataTableSkeleton.vue'
   import { getReports, deleteReport } from '@/services/api'
   import { useRouter } from 'vue-router'
   import { ButtonSpinner } from '@/components/General/Spinner.vue'

@@ -1,5 +1,11 @@
 <template>
-  <div class="datatable-container">
+  <!---- Branches Listing Skeleton ---->
+  <PageHeaderSkeleton v-if="loading" />
+  <SearchFiltersSkeleton v-if="loading" />
+  <DataTableSkeleton v-if="loading" />
+  
+  <!---- Real Content ---->
+  <div v-else class="datatable-container">
       <div class="datatable-header-top row align-items-center justify-between">
           <div class="page-heading col-md-6">
             <h2>Branches</h2>
@@ -128,6 +134,9 @@
   import { useApi } from '@/composables/useApi'
   import { getInspectorBranches } from '@/services/api'
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
+  import PageHeaderSkeleton from '@/components/Skeletons/Common/PageHeaderSkeleton.vue'
+  import SearchFiltersSkeleton from '@/components/Skeletons/Common/SearchFiltersSkeleton.vue'
+  import DataTableSkeleton from '@/components/Skeletons/Common/DataTableSkeleton.vue'
 
   const perPage = ref(10)
   const totalRecords = ref(0)

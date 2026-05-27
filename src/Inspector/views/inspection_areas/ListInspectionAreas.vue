@@ -1,5 +1,11 @@
 <template>
-  <div class="datatable-container">
+  <!---- Inspection Areas Listing Skeleton ---->
+  <PageHeaderSkeleton v-if="loading" />
+  <SearchFiltersSkeleton v-if="loading" />
+  <DataTableSkeleton v-if="loading" />
+
+  <!---- Real Content ---->
+  <div v-else class="datatable-container">
       <div class="datatable-header-top row align-items-center justify-between">
           <div class="page-heading col-md-6">
             <h2>Inspection Areas</h2>
@@ -126,6 +132,9 @@
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
   import UpdateInspectionArea from '@/components/Modals/UpdateInspectionArea.vue'
   import AddInspectionArea from '@/components/Modals/AddInspectionArea.vue'
+  import PageHeaderSkeleton from '@/components/Skeletons/Common/PageHeaderSkeleton.vue'
+  import SearchFiltersSkeleton from '@/components/Skeletons/Common/SearchFiltersSkeleton.vue'
+  import DataTableSkeleton from '@/components/Skeletons/Common/DataTableSkeleton.vue'
   import { getInspectionAreas, deleteInspectionArea } from '@/services/api'
   import { toastNotifications } from '@/composables/toastNotifications'
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
