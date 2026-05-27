@@ -1,7 +1,11 @@
 <template>
   <div>
     <CCard class="dashboard-card">
-      <CCardHeader class="mb-3">
+      <!---- Header Skeleton ---->
+      <DashboardHeader v-if="loadingStats" />
+
+      <!---- Real Header ---->
+      <CCardHeader v-else class="mb-3">
         <CRow>
           <CCol :sm="12">
             <h2 class="card-title mb-1">Dashboard</h2>
@@ -9,7 +13,12 @@
           </CCol>
         </CRow>
       </CCardHeader>
-      <CCardBody>
+
+      <!---- Stats Skeleton ---->
+      <DashboardStats v-if="loadingStats" />
+
+      <!---- Real Stats ---->
+      <CCardBody v-else>
         <CRow class="mb-2 text-center statistics-row">
           <CCol class="statistics-card">
             <CRow class="statistics-card-row">
@@ -57,7 +66,12 @@
           </CCol>
         </CRow>
       </CCardBody>
-      <CRow class="mx-0 dashboard-create-btns-container dashboard-create-btns-card">
+
+      <!---- Create Buttons Skeleton ---->
+      <DashboardCreateButtons v-if="loadingStats" />
+
+      <!---- Real Create Buttons Container ---->
+      <CRow v-else class="mx-0 dashboard-create-btns-container dashboard-create-btns-card">
         <div class="dashboard-create-btns-icon mb-3">
           <span style="color: #7b7979;"><CIcon icon="cil-paper-plane" size="xxl" /></span>
         </div>
@@ -76,11 +90,14 @@
 <script setup>
   import { ref, onBeforeMount } from 'vue'
   import CreateReport from '@/components/Modals/CreateReport.vue'
+  import DashboardStats from '@/components/Skeletons/Dashboard/Stats.vue'
+  import DashboardHeader from '@/components/Skeletons/Dashboard/Header.vue'
+  import DashboardCreateButtons from '@/components/Skeletons/Dashboard/CreateButtons.vue'
   import { getDashboardData } from '@/services/api'
   import { useApi } from '@/composables/useApi'
 
   const showNewReportModal = ref(false)
-  const { data: dashboardData, execute } = useApi(getDashboardData, false)
+  const { data: dashboardData, execute, loading: loadingStats } = useApi(getDashboardData, false)
 
   onBeforeMount(async () => {
     await execute()
