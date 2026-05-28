@@ -1,5 +1,9 @@
 <template>
-  <div class="update-branch-form-container">
+  <!---- Skeleton ---->
+  <UpdateBranchSkeleton v-if="pageLoading" />
+  
+  <!---- Real ---->
+  <div v-else class="update-branch-form-container">
     <PageBodyHeader
       :heading="pageHeading"
       :description="pageDescription"
@@ -64,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, reactive, onBeforeMount } from 'vue'
+  import { ref, reactive, onBeforeMount, computed } from 'vue'
   import { useForm, useField } from 'vee-validate'
   import * as yup from 'yup'
   import { toTypedSchema } from '@vee-validate/yup'
@@ -74,13 +78,13 @@
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
   import { FullPageSpinnerLoader } from '@/components/General/Loader.vue'
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
+  import UpdateBranchSkeleton from '@/components/Skeletons/Branches/UpdateBranchSkeleton.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import { getBranch, updateBranch, getProperties, deleteBranch } from '@/services/api'
   import { useApi } from '@/composables/useApi'
 
   const pageHeading = ref('');
   const pageDescription = ref('')
-  const pageLoading = ref(true)
   const showDeleteModal = ref(false)
   const deleteBtnLoading = ref(false)
   const propertiesData1 = ref([])
@@ -90,14 +94,25 @@
   const branchId = route.params.id
   const { showToast } = toastNotifications()
 
-  const { data: branchData, execute: execute1 } = useApi(getBranch, false)
-  const { data: propertiesData, execute: execute2 } = useApi(getProperties, false)
+  const { loading: loading1, data: branchData, execute: execute1 } = useApi(getBranch, false)
+  const { loading: loading2, data: propertiesData, execute: execute2 } = useApi(getProperties, false)
   const { loading: btnLoading, execute } = useApi(updateBranch, false)
   const { execute: execute3 } = useApi(deleteBranch, false)
 
+  const loaders = [
+    loading1,
+    loading2
+  ]
+
+  const pageLoading = computed(() =>
+    loaders.some(loader => loader.value)
+  )
+
   onBeforeMount(async () => {
-    await execute1({ pathParams: [branchId] })
-    await execute2({ queryParameters: { paginate: false } })
+    await Promise.all([
+      execute1({ pathParams: [branchId] }),
+      execute2({ queryParameters: { paginate: false } })
+    ])
     propertiesData1.value = propertiesData.value.data && Object.keys(propertiesData.value.data).length > 0 
       ? Object.values(propertiesData.value.data) : propertiesData.value.data  // non-paginated data
     setupPageFieldsData();

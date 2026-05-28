@@ -1,5 +1,9 @@
 <template>
-  <div class="update-property-form-container">
+  <!---- Skeleton ---->
+  <UpdatePropertySkeleton v-if="pageLoading" />
+
+  <!---- Real ---->
+  <div v-else class="update-property-form-container">
     <PageBodyHeader
       :heading="pageHeading"
       :description="pageDescription"
@@ -139,7 +143,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, reactive, onBeforeMount } from 'vue'
+  import { ref, reactive, onBeforeMount, computed } from 'vue'
   import { useForm, useField } from 'vee-validate'
   import * as yup from 'yup'
   import { toTypedSchema } from '@vee-validate/yup'
@@ -149,13 +153,13 @@
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
   import { FullPageSpinnerLoader } from '@/components/General/Loader.vue'
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
+  import UpdatePropertySkeleton from '@/components/Skeletons/Properties/UpdatePropertySkeleton.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import { getProperty, updateProperty, getInspectorClients, getInspectorBranches, deleteProperty } from '@/services/api'
   import { useApi } from '@/composables/useApi'
 
   const pageHeading = ref('');
   const pageDescription = ref('')
-  const pageLoading = ref(true)
   const showDeleteModal = ref(false)
   const deleteBtnLoading = ref(false)
 
@@ -164,16 +168,28 @@
   const propertyId = route.params.id
   const { showToast } = toastNotifications()
 
-  const { data: propertyData, execute: execute1 } = useApi(getProperty, false)
-  const { data: clientsData, execute: execute2 } = useApi(getInspectorClients, false)
-  const { data: branchesData, execute: execute3 } = useApi(getInspectorBranches, false)
+  const { loading: loading1, data: propertyData, execute: execute1 } = useApi(getProperty, false)
+  const { loading: loading2, data: clientsData, execute: execute2 } = useApi(getInspectorClients, false)
+  const { loading: loading3, data: branchesData, execute: execute3 } = useApi(getInspectorBranches, false)
   const { loading: btnLoading, execute } = useApi(updateProperty, false)
   const { execute: execute4 } = useApi(deleteProperty, false)
 
+  const loaders = [
+    loading1,
+    loading2,
+    loading3
+  ]
+
+  const pageLoading = computed(() =>
+    loaders.some(loader => loader.value)
+  )
+
   onBeforeMount(async () => {
-    await execute1({ pathParams: [propertyId] })
-    await execute2({ queryParameters: { paginate: false } })
-    await execute3({ queryParameters: { paginate: false } })
+    await Promise.all([
+      execute1({ pathParams: [propertyId] }),
+      execute2({ queryParameters: { paginate: false } }),
+      execute3({ queryParameters: { paginate: false } })
+    ])
     setupPageFieldsData();
   })
 

@@ -5,7 +5,7 @@
   <DataTableSkeleton v-if="loading" />
   
   <!---- Real Content ---->
-  <div class="datatable-container">
+  <div v-else class="datatable-container">
       <div class="datatable-header-top row align-items-center justify-between">
           <div class="page-heading col-md-6">
             <h2>Reports</h2>

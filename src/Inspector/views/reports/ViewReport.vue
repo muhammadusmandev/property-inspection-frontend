@@ -1,5 +1,9 @@
 <template>
-  <div class="view-report-container">
+  <!---- Skeleton ---->
+  <ViewReportSkeleton v-if="pageLoading" />
+  
+  <!---- Real ---->
+  <div v-else class="view-report-container">
     <div class="wizard-container">
       <!-- Main Wizard Area -->
       <div>
@@ -37,26 +41,31 @@
         <div class="wizard-content">
            <!-- Step 1 -->
           <div v-if="currentStep === 'inspection_area'" class="content-step active">
-            <InspectionAreas :reportData="reportData" @goToStep="goToStep" />
+            <InspectionAreasSkeleton v-if="stepLoading.inspection_area" />
+            <InspectionAreas v-else :reportData="reportData" @goToStep="goToStep" />
           </div>
 
           <!-- Step 2 -->
           <div v-if="currentStep === 'checklist'" class="content-step active">
+            <ChecklistSkeleton v-if="stepLoading.checklist" />
             <Checklist :reportData="reportData" @goToStep="goToStep" />
           </div>
 
           <!-- Step 3 -->
           <div v-if="currentStep === 'generate'" class="content-step active">
+            <GenerateReportSkeleton v-if="stepLoading.generate" />
             <GenerateReport :reportData="reportData" @goToStep="goToStep" />
           </div>
 
           <!-- Step 4 -->
           <div v-if="currentStep === 'contacts'" class="content-step active">
+            <ContactsSkeleton v-if="stepLoading.contacts" />
             <Contacts @goToStep="goToStep" />
           </div>
 
           <!-- Step 5 -->
           <div v-if="currentStep === 'download'" class="content-step active">
+            <DownloadSkeleton v-if="stepLoading.download" />
             <Download :reportData="reportData" @goToStep="goToStep" />
           </div>
         </div>
@@ -66,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onBeforeMount } from 'vue'
+  import { ref, reactive, onBeforeMount, computed } from 'vue'
   import { useRoute } from 'vue-router'
   import { toastNotifications } from '@/composables/toastNotifications'
   import InspectionAreas from '@/inspector/views/reports/InspectionAreas.vue'
@@ -74,6 +83,12 @@
   import Contacts from '@/inspector/views/reports/Contacts.vue'
   import Download from '@/inspector/views/reports/Download.vue'
   import GenerateReport from '@/inspector/views/reports/GenerateReport.vue'
+  import ViewReportSkeleton from '@/components/Skeletons/Reports/ViewReportSkeleton.vue'
+  import InspectionAreasSkeleton from '@/components/Skeletons/Reports/InspectionAreasSkeleton.vue'
+  import ChecklistSkeleton from '@/components/Skeletons/Reports/ChecklistSkeleton.vue'
+  import GenerateReportSkeleton from '@/components/Skeletons/Reports/GenerateReportSkeleton.vue'
+  import ContactsSkeleton from '@/components/Skeletons/Reports/ContactsSkeleton.vue'
+  import DownloadSkeleton from '@/components/Skeletons/Reports/DownloadSkeleton.vue'
   import { localeAwareLongDateFormat } from '@/utils/datetimeFormatter'
   import { 
     getReport
@@ -85,7 +100,13 @@
   const reportId = route.params.id
   const { showToast } = toastNotifications()
 
-  const { data: reportData, execute: execute1 } = useApi(getReport, false)
+  const { loading, data: reportData, execute: execute1 } = useApi(getReport, false)
+
+  const loaders = [loading]
+
+    const pageLoading = computed(() =>
+      loaders.some(loader => loader.value)
+    )
 
   onBeforeMount(async () => {
     await execute1({ pathParams: [reportId] })
@@ -106,9 +127,20 @@
     { id: 'download', label: "Download" },
   ]
 
+  const stepLoading = reactive({
+    inspection_area: false,
+    checklist: false,
+    generate: false,
+    contacts: false,
+    download: false
+  })
+
   const goToStep = (step) => {
+    stepLoading[step] = true
     currentStep.value = step
-    // currentStepIndex.value = 
+    setTimeout(() => {
+      stepLoading[step] = false
+    }, 500)
   }
 </script>
 

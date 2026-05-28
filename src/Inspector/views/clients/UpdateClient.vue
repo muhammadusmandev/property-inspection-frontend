@@ -1,5 +1,9 @@
 <template>
-  <div class="update-client-form-container">
+  <!---- Skeleton ---->
+  <UpdateClientSkeleton v-if="pageLoading" />
+  
+  <!---- Real ---->
+  <div v-else class="update-client-form-container">
     <PageBodyHeader
       :heading="pageHeading"
       :description="pageDescription"
@@ -112,7 +116,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onBeforeMount } from 'vue'
+  import { ref, onBeforeMount, computed } from 'vue'
   import { useForm, useField } from 'vee-validate'
   import * as yup from 'yup'
   import { toTypedSchema } from '@vee-validate/yup'
@@ -121,6 +125,7 @@
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
   import { FullPageSpinnerLoader } from '@/components/General/Loader.vue'
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
+  import UpdateClientSkeleton from '@/components/Skeletons/Clients/UpdateClientSkeleton.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import { getClient, updateClient, deleteClient } from '@/services/api'
   import { useApi } from '@/composables/useApi'
@@ -129,7 +134,6 @@
 
   const pageHeading = ref('');
   const pageDescription = ref('')
-  const pageLoading = ref(true)
   const showDeleteModal = ref(false)
   const deleteBtnLoading = ref(false)
   const phone_number = ref('')
@@ -144,9 +148,14 @@
   const clientId = route.params.id
   const { showToast } = toastNotifications()
 
-  const { data: clientData, execute: execute1 } = useApi(getClient, false)
+  const { loading, data: clientData, execute: execute1 } = useApi(getClient, false)
   const { loading: btnLoading, execute } = useApi(updateClient, false)
   const { execute: execute2 } = useApi(deleteClient, false)
+
+  const loaders = [loading]
+  const pageLoading = computed(() =>
+    loaders.some(loader => loader.value)
+  )
 
   onBeforeMount(async () => {
     await execute1({ pathParams: [clientId] })

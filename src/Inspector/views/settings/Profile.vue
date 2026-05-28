@@ -1,5 +1,9 @@
 <template>
-  <div>
+  <!---- Skeleton ---->
+  <ProfileSettingsSkeleton v-if="pageLoading" />
+  
+  <!---- Real ---->
+  <div v-else>
     <!-- Profile -->
     <CForm class="settings-profile" @submit.prevent="submitUpdateProfile">
         <!-- Name -->
@@ -152,6 +156,7 @@
   import { useAuthStore } from '@/stores/auth'
   import { getProfileData, updateProfileData, deleteProfilePhoto } from '@/services/api'
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
+  import ProfileSettingsSkeleton from '@/components/Skeletons/Settings/ProfileSettingsSkeleton.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import { useApi } from '@/composables/useApi'
   import { localeAwareLongDateFormat } from '@/utils/datetimeFormatter'
@@ -168,9 +173,15 @@
   const photoInput = ref(null)
   const { showToast } = toastNotifications()
 
-  const { data: profileData, execute } = useApi(getProfileData, false)
+  const { loading: loading1, data: profileData, execute } = useApi(getProfileData, false)
   const { loading: btnLoading, data: updatedData, execute: updateProfileExecute } = useApi(updateProfileData, false)
   const { execute: deleteProfilePhotoExecute } = useApi(deleteProfilePhoto, false)
+
+  const loaders = [loading1]
+
+  const pageLoading = computed(() =>
+    loaders.some(loader => loader.value)
+  )
   
   onBeforeMount(async () => {
     await execute()
