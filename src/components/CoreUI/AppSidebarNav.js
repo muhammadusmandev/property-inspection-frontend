@@ -121,8 +121,7 @@ const AppSidebarNav = defineComponent({
         ? h(
             RouterLink,
             {
-              to: item.to,
-              custom: true,
+              to: item.to
             },
             {
               default: (props) =>
