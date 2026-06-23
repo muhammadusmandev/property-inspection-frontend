@@ -1,5 +1,4 @@
 <template>
-  <!-- <FullPageSpinnerLoader ref="bootstrapping" spinnerSize="medium" spinnerBgColor="#202020" spinnerColor="#ffffff" /> -->
   <div id="appContainer">
     <AppSidebar />
     <div class="wrapper d-flex flex-column min-vh-100">
@@ -33,37 +32,13 @@
     components: { FullPageSpinnerLoader, AppHeader, AppFooter, AppSidebar, AppBreadcrumb, CContainer },
 
     setup() {
-      // const bootstrapping = ref(true)
-
-      // onMounted(async () => {
-      //   try {
-      //     await initializeApplication()
-      //   } finally {
-      //     setTimeout(() => {
-      //       bootstrapping.value?.hideLoader()
-      //     }, 2000)
-      //   }
-      // })
-
-      // async function initializeApplication() {
-      //   const authStore = useAuthStore()
-
-      //   if (!authStore.checkAuth) {
-      //     authStore.restoreAuthData()
-      //   }
-
-      //   authStore.checkTokenExpiry()
-      // }
-
-      // return {
-      //   bootstrapping
-      // }
+      
     }
   });
 </script>
 
 <style lang="scss">
-  // Common panel styling
+  /* Common panel styling */
   @use '@/styles/common/panel';
   @use '@coreui/coreui/dist/css/coreui.min.css';
 
