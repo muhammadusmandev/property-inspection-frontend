@@ -1,144 +1,132 @@
 <template>
-  <CModal 
-    alignment="center"
-    scrollable
-    :visible="visibility"
-    backdrop="static"
-    :keyboard="false"
-    size="lg"
-  >
-    <CModalBody>
-      <CForm class="row g-2" @submit.prevent="handleAddDefect">
-        
-        <h2 class="mt-2 fw-bold mb-0 text-center">Add Area Defect</h2>
-        <p class="text-body-secondary text-center mb-4 w-75 mx-auto">
-          Add defect details for this inspection area
-        </p>
+    <CModal alignment="center" scrollable :visible="visibility" backdrop="static" :keyboard="false" size="lg">
+        <CModalBody>
+            <CForm class="row g-2" @submit.prevent="handleAddDefect">
 
-        <CCol xs="10" class="mx-auto mt-3 pt-2">
-            <CRow class="justify-content-between">
-                <!-- Defect Item -->
-                <CCol xs="6">
-                    <CFormLabel>Defect Item</CFormLabel>
-                    <CFormSelect
-                        v-model="defect_item"
-                        class="fs-8"
-                        @blur="defectItemMeta.touched = true; defectItemValidate()"
-                    >
-                        <option value="">Choose Defect Item...</option>
-                        <option v-for="(item, idx) in itemsList" :key="idx" :value="item.id">{{ item.name }}</option>
-                    </CFormSelect>
-                    <div class="form-field-error d-inline-block mt-2 mx-2 w-auto" v-if="defectItemMeta.touched && defectItemError">
-                        <span>* {{ defectItemError }}</span>
-                    </div>
+                <h2 class="mt-2 fw-bold mb-0 text-center">Add Area Defect</h2>
+                <p class="text-body-secondary text-center mb-4 w-75 mx-auto">
+                    Add defect details for this inspection area
+                </p>
+
+                <CCol xs="10" class="mx-auto mt-3 pt-2">
+                    <CRow class="justify-content-between">
+                        <!-- Defect Item -->
+                        <CCol xs="6">
+                            <CFormLabel>Defect Item</CFormLabel>
+                            <CFormSelect v-model="defect_item" class="fs-8"
+                                @blur="defectItemMeta.touched = true; defectItemValidate()">
+                                <option value="">Choose Defect Item...</option>
+                                <option v-for="(item, idx) in itemsList" :key="idx" :value="item.id">{{ item.name }}
+                                </option>
+                            </CFormSelect>
+                            <div class="form-field-error d-inline-block mt-2 mx-2 w-auto"
+                                v-if="defectItemMeta.touched && defectItemError">
+                                <span>* {{ defectItemError }}</span>
+                            </div>
+                        </CCol>
+
+                        <!-- Defect Type -->
+                        <CCol xs="6">
+                            <CFormLabel class="form-label-required">Defect Type</CFormLabel>
+                            <CFormSelect v-model="defect_type" class="fs-8"
+                                @blur="defectTypeMeta.touched = true; defectTypeValidate()">
+                                <option value="">Choose Type...</option>
+                                <option v-for="opt in defectTypeOptions" :key="opt" :value="opt">{{ ucfirst(opt) }}
+                                </option>
+                            </CFormSelect>
+                            <div class="form-field-error d-inline-block mt-2 mx-2 w-auto"
+                                v-if="defectTypeMeta.touched && defectTypeError">
+                                <span>* {{ defectTypeError }}</span>
+                            </div>
+                        </CCol>
+                    </CRow>
                 </CCol>
 
-                <!-- Defect Type -->
-                <CCol xs="6">
-                    <CFormLabel class="form-label-required">Defect Type</CFormLabel>
-                    <CFormSelect 
-                        v-model="defect_type"
-                        class="fs-8"
-                        @blur="defectTypeMeta.touched = true; defectTypeValidate()"
-                    >
-                        <option value="">Choose Type...</option>
-                        <option v-for="opt in defectTypeOptions" :key="opt" :value="opt">{{ ucfirst(opt) }}</option>
-                    </CFormSelect>
-                    <div class="form-field-error d-inline-block mt-2 mx-2 w-auto" v-if="defectTypeMeta.touched && defectTypeError">
-                        <span>* {{ defectTypeError }}</span>
-                    </div>
-                </CCol>
-            </CRow>
-        </CCol>
+                <CCol xs="10" class="mx-auto mt-3 pt-2">
+                    <CRow class="justify-content-between">
+                        <!-- Remediation -->
+                        <CCol xs="6">
+                            <CFormLabel class="form-label-required">Remediation/Action Needed</CFormLabel>
+                            <CFormSelect v-model="remediation" class="fs-8"
+                                @blur="remediationMeta.touched = true; remediationValidate()">
+                                <option value="">Choose Action...</option>
+                                <option v-for="opt in remediationOptions" :key="opt" :value="opt">
+                                    {{ ucfirst(opt) }}
+                                </option>
+                            </CFormSelect>
+                            <div class="form-field-error d-inline-block mt-2 mx-2 w-auto"
+                                v-if="remediationMeta.touched && remediationError">
+                                <span>* {{ remediationError }}</span>
+                            </div>
+                        </CCol>
 
-        <CCol xs="10" class="mx-auto mt-3 pt-2">
-            <CRow class="justify-content-between">
-                <!-- Remediation -->
-                <CCol xs="6">
-                    <CFormLabel class="form-label-required">Remediation/Action Needed</CFormLabel>
-                    <CFormSelect 
-                        v-model="remediation"
-                        class="fs-8"
-                        @blur="remediationMeta.touched = true; remediationValidate()"
-                    >
-                        <option value="">Choose Action...</option>
-                        <option v-for="opt in remediationOptions" :key="opt" :value="opt">
-                        {{ ucfirst(opt) }}
-                        </option>
-                    </CFormSelect>
-                    <div class="form-field-error d-inline-block mt-2 mx-2 w-auto" v-if="remediationMeta.touched && remediationError">
-                        <span>* {{ remediationError }}</span>
-                    </div>
+                        <!-- Priority -->
+                        <CCol xs="6">
+                            <CFormLabel class="form-label-required">Priority</CFormLabel>
+                            <CFormSelect v-model="priority" class="fs-8"
+                                @blur="priorityMeta.touched = true; priorityValidate()">
+                                <option value="">Choose Priority...</option>
+                                <option v-for="opt in priorityOptions" :key="opt" :value="opt">{{ ucfirst(opt) }}
+                                </option>
+                            </CFormSelect>
+                            <div class="form-field-error d-inline-block mt-2 mx-2 w-auto"
+                                v-if="priorityMeta.touched && priorityError">
+                                <span>* {{ priorityError }}</span>
+                            </div>
+                        </CCol>
+                    </CRow>
                 </CCol>
 
-                <!-- Priority -->
-                <CCol xs="6">
-                    <CFormLabel class="form-label-required">Priority</CFormLabel>
-                    <CFormSelect 
-                        v-model="priority"
-                        class="fs-8"
-                        @blur="priorityMeta.touched = true; priorityValidate()"
-                    >
-                        <option value="">Choose Priority...</option>
-                        <option v-for="opt in priorityOptions" :key="opt" :value="opt">{{ ucfirst(opt) }}</option>
-                    </CFormSelect>
-                    <div class="form-field-error d-inline-block mt-2 mx-2 w-auto" v-if="priorityMeta.touched && priorityError">
+                <!-- Comments -->
+                <CCol xs="10" class="mx-auto mt-3">
+                    <CFormLabel>Comments</CFormLabel>
+                    <CFormTextarea rows="3" class="fs-8" placeholder="Add additional comments..." v-model="comments"
+                        @blur="commentsMeta.touched = true; commentsValidate()"></CFormTextarea>
+                    <div class="form-field-error d-inline-block mt-2 mx-2 w-auto"
+                        v-if="commentsMeta.touched && commentsError">
                         <span>* {{ priorityError }}</span>
                     </div>
                 </CCol>
-            </CRow>
-        </CCol>
 
-        <!-- Comments -->
-        <CCol xs="10" class="mx-auto mt-3">
-          <CFormLabel>Comments</CFormLabel>
-          <CFormTextarea
-            rows="3"
-            class="fs-8"
-            placeholder="Add additional comments..."
-            v-model="comments"
-            @blur="commentsMeta.touched = true; commentsValidate()"
-          ></CFormTextarea>
-          <div class="form-field-error d-inline-block mt-2 mx-2 w-auto" v-if="commentsMeta.touched && commentsError">
-                    <span>* {{ priorityError }}</span>
+                <!-- Photos -->
+                <CCol xs="10" class="mx-auto mt-3">
+                    <CFormLabel>Photos</CFormLabel>
+                    <div class="d-flex flex-wrap gap-2 mt-3" v-if="previewImages.length">
+                        <div class="position-relative" v-for="(image, idx) in previewImages" :key="idx">
+                            <CImage :src="image" alt="Image" width="100" height="100" class="preview-img" />
+                        </div>
+                    </div>
+                    <br>
+                    <CBadge class="px-4 py-2" style="border-radius: 25px; cursor: pointer" color="info"
+                        @click="visibleShowImagesUpload(areaId)">
+                        <CIcon icon="cil-camera" /> {{ selectedImages.length > 0 ? 'Re-Select Photos' : 'Attach Photos'
+                        }}
+                    </CBadge>
+                </CCol>
+
+                <!-- Buttons -->
+                <div class="d-grid mt-4 mb-3">
+                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit"
+                        :disabled="btnLoading">
+                        <CIcon icon="cilBug" v-if="!btnLoading" />
+                        {{ btnLoading ? 'Saving...' : 'Save Defect' }}
+                    </CButton>
+                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
+                        <CIcon icon="cilX" class="me-1" /> Close
+                    </CButton>
                 </div>
-        </CCol>
 
-        <!-- Photos -->
-        <CCol xs="10" class="mx-auto mt-3">
-          <CFormLabel>Photos</CFormLabel>
-          <div class="d-flex flex-wrap gap-2 mt-3" v-if="previewImages.length">
-            <div class="position-relative" v-for="(image, idx) in previewImages" :key="idx">
-                <CImage :src="image" alt="Image" width="100" height="100" class="preview-img" />
-            </div>
-          </div>
-          <br>
-          <CBadge class="px-4 py-2" style="border-radius: 25px; cursor: pointer" color="info" @click="visibleShowImagesUpload(areaId)">
-            <CIcon icon="cil-camera" /> {{ selectedImages.length > 0 ? 'Re-Select Photos' : 'Attach Photos' }}
-          </CBadge>
-        </CCol>
+            </CForm>
+        </CModalBody>
+    </CModal>
 
-        <!-- Buttons -->
-        <div class="d-grid mt-4 mb-3">
-          <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit" :disabled="btnLoading">
-            <CIcon icon="cilBug" v-if="!btnLoading" /> 
-            {{ btnLoading ? 'Saving...' : 'Save Defect' }}
-          </CButton>
-          <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
-            Cancel
-          </CButton>
-        </div>
-
-      </CForm>
-    </CModalBody>
-  </CModal>
-
-  <MultipleImagesSelector v-model:visibility="showImagesUpload" @images-selected="onImagesSelected" :refItemId="areaId" :resetImages="resetImages" />
+    <MultipleImagesSelector v-model:visibility="showImagesUpload" @images-selected="onImagesSelected"
+        :refItemId="areaId" :resetImages="resetImages" />
 
 </template>
 
 <script setup>
-    import { ref, onBeforeMount } from 'vue'
+    import { ref, onBeforeMount, watch } from 'vue'
     import { useForm, useField } from 'vee-validate'
     import * as yup from 'yup'
     import { toTypedSchema } from '@vee-validate/yup'
@@ -186,40 +174,49 @@
             .nullable(),
     }))
 
-    const { handleSubmit } = useForm({ validationSchema: schema })
+    const { handleSubmit, resetForm } = useForm({
+        validationSchema: schema,
+        initialValues: {
+            defect_item: null,
+            defect_type: '',
+            remediation: '',
+            priority: '',
+            comments: ''
+        }
+    })
 
-    const { 
-        value: defect_item, 
-        errorMessage: defectItemError, 
-        meta: defectItemMeta, 
-        validate: defectItemValidate 
+    const {
+        value: defect_item,
+        errorMessage: defectItemError,
+        meta: defectItemMeta,
+        validate: defectItemValidate
     } = useField('defect_item')
 
-    const { 
-        value: defect_type, 
-        errorMessage: defectTypeError, 
-        meta: defectTypeMeta, 
-        validate: defectTypeValidate 
+    const {
+        value: defect_type,
+        errorMessage: defectTypeError,
+        meta: defectTypeMeta,
+        validate: defectTypeValidate
     } = useField('defect_type')
 
-    const { 
-        value: remediation, 
-        errorMessage: remediationError, 
-        meta: remediationMeta, 
-        validate: remediationValidate 
+    const {
+        value: remediation,
+        errorMessage: remediationError,
+        meta: remediationMeta,
+        validate: remediationValidate
     } = useField('remediation')
 
-    const { 
-        value: priority, 
-        errorMessage: priorityError, 
-        meta: priorityMeta, 
-        validate: priorityValidate 
+    const {
+        value: priority,
+        errorMessage: priorityError,
+        meta: priorityMeta,
+        validate: priorityValidate
     } = useField('priority')
 
-    const { 
-        value: comments, 
-        errorMessage: commentsError, 
-        meta: commentsMeta, 
+    const {
+        value: comments,
+        errorMessage: commentsError,
+        meta: commentsMeta,
         validate: commentsValidate
     } = useField('comments')
 
@@ -231,6 +228,12 @@
 
     const { loading: btnLoading, execute: saveDefect } = useApi(addReportAreaDefect, false)
     const { data: itemsList, execute: fetchItems } = useApi(getInspectionAreaItemsList, false)
+
+    watch(() => props.visibility, (visible) => {
+        if (visible) {
+            resetDefectForm()
+        }
+    })
 
     const handleAddDefect = handleSubmit(async (formData) => {
         const payload = new FormData()
@@ -265,14 +268,26 @@
         showImagesUpload.value = true
     }
 
-    function onImagesSelected({ refId, images }){
+    function onImagesSelected({ refId, images }) {
         selectedImages.value = images
 
         const newPreviews = images.map(f => URL.createObjectURL(f))
         previewImages.value.push(...newPreviews)
     }
 
+    function resetDefectForm() {
+        resetForm()
+
+        selectedImages.value = []
+        previewImages.value = []
+        showImagesUpload.value = false
+        uploadBtnLoading.value = false
+
+        resetImages.value++
+    }
+
     function closeModal() {
+        resetDefectForm()
         emit('update:visibility', false)
     }
 
@@ -283,5 +298,5 @@
 </script>
 
 <style scoped>
-    
+
 </style>

@@ -1,30 +1,22 @@
 <template>
-    <CModal 
-        alignment="center"
-        scrollable
-        :visible="visibility"
-        backdrop="static"
-        :keyboard="false"
-    >
+    <CModal alignment="center" scrollable :visible="visibility" backdrop="static" :keyboard="false">
         <CModalBody>
             <CForm class="row g-2 mt-0" @submit.prevent="newInspectionArea">
                 <CCol xs="12">
                     <h2 class="mt-2 fw-bold mb-0 text-center">Add New Area</h2>
-                    <p class="text-body-secondary text-center my-1 mb-4 w-75 mx-auto">Add new inspection area with custom name</p>
+                    <p class="text-body-secondary text-center my-1 mb-4 w-75 mx-auto">Add new inspection area with
+                        custom name</p>
                     <CCol xs="10" class="mx-auto mt-4 pt-2">
                         <CFormLabel :for="name" class="text-start mb-0 form-label-required">Name</CFormLabel>
                         <CInputGroup class="mb-3">
                             <CInputGroupText>
-                            <CIcon icon="cil-user" />
+                                <CIcon icon="cil-user" />
                             </CInputGroupText>
-                            <CFormInput
-                                placeholder="Dining Room..."
-                                type="text"
-                                v-model="name"
-                                @blur="nameMeta.touched = true; nameValidate()"
-                            />
+                            <CFormInput placeholder="Dining Room..." type="text" v-model="name"
+                                @blur="nameMeta.touched = true; nameValidate()" />
                         </CInputGroup>
-                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="nameMeta.touched && nameError">
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="nameMeta.touched && nameError">
                             <span>* {{ nameError }}</span>
                         </div>
                     </CCol>
@@ -32,38 +24,36 @@
                         <CFormLabel :for="items" class="text-start mb-0 form-label-required">Items</CFormLabel>
                         <CInputGroup class="mb-3">
                             <CInputGroupText>
-                            <CIcon icon="cil-list-rich" />
+                                <CIcon icon="cil-list-rich" />
                             </CInputGroupText>
-                            <Multiselect
-                                v-model="items"
-                                style="font-size: 15px"
-                                class="form-control p-0"
-                                :options="itemsList"
-                                :label="'name'"
-                                :valueProp="'id'" 
-                                mode="multiple"
-                                placeholder="Select Area Items"
-                                @blur="itemsMeta.touched = true; itemsValidate()"
-                            />
+                            <Multiselect v-model="items" style="font-size: 15px" class="form-control p-0"
+                                :options="itemsList" :label="'name'" :valueProp="'id'" mode="multiple"
+                                placeholder="Select Area Items" @blur="itemsMeta.touched = true; itemsValidate()" />
                         </CInputGroup>
                         <div v-if="selectedItemObjects.length > 0">
-                            <span 
-                                v-for="(item, idx) in selectedItemObjects" 
-                                :key="item.id" 
-                                class="selected-items-badge"
-                            >
+                            <span v-for="(item, idx) in selectedItemObjects" :key="item.id"
+                                class="selected-items-badge">
                                 {{ item.name }}
                                 <span class="selected-items-remove-btn" @click="removeSelectedItem(item.id)">x</span>
                             </span>
                         </div>
-                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="itemsMeta.touched && itemsError">
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="itemsMeta.touched && itemsError">
                             <span>* {{ itemsError }}</span>
                         </div>
                     </CCol>
                 </CCol>
                 <div class="d-grid mt-3 mb-3">
-                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit" :disabled="btnLoading"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Adding...' : 'Add Now' }}</CButton>
-                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">Cancel</CButton>
+                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit"
+                        :disabled="btnLoading">
+                        <CIcon icon="cilUserPlus" v-if="!btnLoading" />
+                        <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Adding...' :
+                        'Add Now' }}
+                    </CButton>
+                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
+                        <CIcon icon="cilX" class="me-1" />
+                        Close
+                    </CButton>
                 </div>
             </CForm>
         </CModalBody>
@@ -71,18 +61,18 @@
 </template>
 
 <script setup>
-    import { ref, onBeforeMount, computed } from 'vue'
+    import { ref, onBeforeMount, watch, computed } from 'vue'
     import { useForm, useField } from 'vee-validate'
     import * as yup from 'yup'
     import { toTypedSchema } from '@vee-validate/yup'
     import { getInspectionAreaItemsList, addInspectionArea } from '@/services/api'
     import { useApi } from '@/composables/useApi'
     import Multiselect from '@vueform/multiselect'
-    import '@vueform/multiselect/themes/default.css' 
+    import '@vueform/multiselect/themes/default.css'
     import { ButtonSpinner } from '@/components/General/Spinner.vue'
     import { toastNotifications } from '@/composables/toastNotifications'
     import { useRouter } from 'vue-router'
-    
+
     const props = defineProps({
         visibility: Boolean
     })
@@ -97,7 +87,7 @@
         await execute()
     })
 
-    const schema = toTypedSchema( yup.object({
+    const schema = toTypedSchema(yup.object({
         name: yup
             .string()
             .max(150, 'Max 150 characters long')
@@ -108,19 +98,23 @@
             .required('Must add one item atleast'),
     }))
 
-    const { handleSubmit, isSubmitting } = useForm({
-        validationSchema: schema
+    const { handleSubmit, resetForm, isSubmitting } = useForm({
+        validationSchema: schema,
+        initialValues: {
+            name: '',
+            items: []
+        }
     })
 
-    const { 
-        value: name, 
+    const {
+        value: name,
         errorMessage: nameError,
         validate: nameValidate,
         meta: nameMeta
     } = useField('name');
 
-    const { 
-        value: items, 
+    const {
+        value: items,
         errorMessage: itemsError,
         validate: itemsValidate,
         meta: itemsMeta
@@ -128,28 +122,35 @@
 
     const emit = defineEmits(['update:visibility'])
 
+    watch(() => props.visibility, (visible) => {
+        if (visible) {
+            resetForm()
+        }
+    })
+
     const selectedItemObjects = computed(() =>
         itemsList.value?.filter((item) => items.value?.includes(item.id))
     );
 
     function removeSelectedItem(id) {
-      items.value = items.value.filter((itemId) => itemId !== id);
+        items.value = items.value.filter((itemId) => itemId !== id);
     }
 
     const newInspectionArea = handleSubmit(async (formData) => {
         const response = await execute1({ payload: formData })
 
-        if(response.success === true){
+        if (response.success === true) {
             showToast('success', 'Item added successfully! Wait redirecting...')
             setTimeout(() => {
                 window.location.reload()
             }, 2000)
-        } else{
+        } else {
             showToast('error', 'Oops! Something went wrong. Failed to add item.')
         }
     })
 
     function closeModal() {
+        resetForm()
         emit('update:visibility', false)
     }
 </script>

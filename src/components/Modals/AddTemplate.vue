@@ -63,7 +63,9 @@
                 </CCol>
                 <div class="d-grid mt-3 mb-3">
                     <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit" :disabled="btnLoading"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Adding...' : 'Add Template' }}</CButton>
-                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">Cancel</CButton>
+                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
+                        <CIcon icon="cilX" class="me-1" /> Close
+                    </CButton>
                 </div>
             </CForm>
         </CModalBody>
@@ -71,7 +73,7 @@
 </template>
 
 <script setup>
-    import { ref, onBeforeMount, computed } from 'vue'
+    import { ref, onBeforeMount, watch, computed } from 'vue'
     import { useForm, useField } from 'vee-validate'
     import * as yup from 'yup'
     import { toTypedSchema } from '@vee-validate/yup'
@@ -110,8 +112,12 @@
             .required('Must add one area atleast'),
     }))
 
-    const { handleSubmit, isSubmitting } = useForm({
-        validationSchema: schema
+    const { handleSubmit, resetForm, isSubmitting } = useForm({
+        validationSchema: schema,
+        initialValues: {
+            name: '',
+            areas: []
+        }
     })
 
     const { 
@@ -129,6 +135,12 @@
     } = useField('areas');
 
     const emit = defineEmits(['update:visibility'])
+
+    watch(() => props.visibility, (visible) => {
+        if (visible) {
+            resetForm()
+        }
+    })
 
     const selectedItemObjects = computed(() =>
         areasList.value?.filter((item) => areas.value?.includes(item.id))
@@ -152,6 +164,7 @@
     })
 
     function closeModal() {
+        resetForm()
         emit('update:visibility', false)
     }
 </script>

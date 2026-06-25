@@ -101,7 +101,7 @@
                         : 'Create Report' }}
                     </CButton>
                     <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
-                        <CIcon icon="cilX" /> Cancel
+                        <CIcon icon="cilX" /> Close
                     </CButton>
                 </div>
             </CForm>
@@ -110,7 +110,7 @@
 </template>
 
 <script setup>
-    import { ref, onBeforeMount } from 'vue'
+    import { ref, onBeforeMount, watch } from 'vue'
     import { useForm, useField } from 'vee-validate'
     import * as yup from 'yup'
     import { toTypedSchema } from '@vee-validate/yup'
@@ -166,8 +166,15 @@
         templates.value = templates.value.data
     })
 
-    const { handleSubmit, isSubmitting } = useForm({
-        validationSchema: schema
+    const { handleSubmit, resetForm, isSubmitting } = useForm({
+        validationSchema: schema,
+        initialValues: {
+            title: '',
+            property_id: '',
+            type: '',
+            report_date: '',
+            template_id: ''
+        }
     })
 
     const {
@@ -207,6 +214,12 @@
 
     const emit = defineEmits(['update:visibility'])
 
+    watch(() => props.visibility, (visible) => {
+        if (visible) {
+            resetForm()
+        }
+    })
+
     const newReport = handleSubmit(async (formData) => {
         formData.report_date = dateTimeToDateISO(formData.report_date)
         const response = await execute1({ payload: formData })
@@ -226,6 +239,7 @@
     })
 
     function closeModal() {
+        resetForm()
         emit('update:visibility', false)
     }
 </script>
