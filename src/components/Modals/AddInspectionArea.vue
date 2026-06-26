@@ -1,5 +1,8 @@
 <template>
     <CModal alignment="center" scrollable :visible="visibility" backdrop="static" :keyboard="false">
+        <CButton color="light" class="modal-close-btn" @click="closeModal" aria-label="Close">
+            <CIcon icon="cilX" />
+        </CButton>
         <CModalBody>
             <CForm class="row g-2 mt-0" @submit.prevent="newInspectionArea">
                 <CCol xs="12">

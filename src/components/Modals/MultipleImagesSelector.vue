@@ -7,6 +7,9 @@
         :keyboard="false"
         size="lg"
     >
+        <CButton color="light" class="modal-close-btn" @click="closeModal" aria-label="Close">
+            <CIcon icon="cilX" />
+        </CButton>
         <CModalBody class="p-5">
             <div class="multiple-images-uploader-container">
                 <h3 class="text-center fw-bold mb-1">Upload and Attach Multiple Images</h3>

@@ -7,6 +7,9 @@
     :keyboard="false"
     size="lg"
   >
+    <CButton color="light" class="modal-close-btn" @click="closeModal" aria-label="Close">
+        <CIcon icon="cilX" />
+    </CButton>
     <CModalBody>
       <CForm class="row g-2" @submit.prevent="handleUpdateDefect">
         <h2 class="mt-2 fw-bold mb-0 text-center">Update Area Defect</h2>

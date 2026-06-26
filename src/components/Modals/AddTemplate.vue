@@ -6,6 +6,9 @@
         backdrop="static"
         :keyboard="false"
     >
+        <CButton color="light" class="modal-close-btn" @click="closeModal" aria-label="Close">
+            <CIcon icon="cilX" />
+        </CButton>
         <CModalBody>
             <CForm class="row g-2 mt-0" @submit.prevent="newTemplate">
                 <CCol xs="12">

@@ -306,6 +306,17 @@ label{
   box-shadow: 0 10px 12px 0 rgba(218, 218, 253, 0.65), 0 2px 5px 0 rgba(206, 206, 238, 0.6);
 }
 
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1001;
+  border: none;
+  border-radius: 50%;
+  padding: 8px 9px;
+  cursor: pointer;
+}
+
 @media (max-width: 480px) {
   .body-card{
     padding: 2.5rem 1.2rem !important;
