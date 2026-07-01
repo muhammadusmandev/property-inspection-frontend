@@ -317,6 +317,22 @@ label{
   cursor: pointer;
 }
 
+.form-record-edit-btn,
+.form-record-delete-btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.form-record-edit-btn:hover,
+.form-record-delete-btn:hover {
+  background-color: #eaeaeb !important;
+}
+
+.form-record-edit-btn:hover .icon,
+.form-record-delete-btn:hover .icon {
+  color: #212529 !important;
+}
+
 @media (max-width: 480px) {
   .body-card{
     padding: 2.5rem 1.2rem !important;

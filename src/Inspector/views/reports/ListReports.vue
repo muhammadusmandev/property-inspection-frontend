@@ -116,8 +116,8 @@
           <Column header="Action" style="height: 44px">
             <template #body="{ data }">
               <div class="d-flex gap-1">
-                <span class="badge bg-dark" @click="handleShowUpdate(data.id)"><CIcon icon="cil-pen" /></span>
-                <span class="badge bg-danger" @click="handleShowDeleteModal(data.id)"><CIcon icon="cil-x" /></span>
+                <span class="badge bg-dark form-record-edit-btn" @click="handleShowUpdate(data.id)"><CIcon icon="cil-pen" /></span>
+                <span class="badge bg-danger form-record-delete-btn" @click="handleShowDeleteModal(data.id)"><CIcon icon="cil-x" /></span>
               </div>
             </template>
           </Column>
