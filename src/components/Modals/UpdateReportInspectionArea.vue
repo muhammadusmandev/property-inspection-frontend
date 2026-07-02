@@ -128,7 +128,7 @@
                         {{ btnLoading ? 'Updating...' : 'Update Area' }}
                     </CButton>
                     <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
-                        Cancel
+                        <CIcon icon="cilX" class="me-1" /> Close
                     </CButton>
                 </div>
             </CForm>
