@@ -29,14 +29,14 @@
         </CCol>
 
         <div class="button-group mt-5">
-          <CButton class="self-bg-primary self-color-tertiary fs-8 px-4 py-2 w-auto" @click="downloadReport" v-if="downloadLink"><CIcon icon="cil-cloud-download" class="text-white" /> Download Report</CButton>
+          <CButton class="self-bg-primary self-color-tertiary fs-8 px-4 py-2 w-auto btn-hover-primary" @click="downloadReport" v-if="downloadLink"><CIcon icon="cil-cloud-download" class="text-white" /> Download Report</CButton>
         </div>
       </div>
     </div>
 
     <div class="d-flex flex-column justify-content-center mt-5 mx-auto" style="width: fit-content" v-else>
       <h3 class="mb-4 self-color-primary">First generate report to Download</h3>
-      <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 w-auto ms-4"  @click="handleGoToStep('generate')">
+      <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 w-auto ms-4 btn-hover-primary" @click="handleGoToStep('generate')">
         <CIcon icon="cil-reload" /> Generate Report
       </CButton>
     </div>

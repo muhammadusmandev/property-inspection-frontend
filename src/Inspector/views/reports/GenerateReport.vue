@@ -35,8 +35,8 @@
               </div>
               <p class="mt-2 fs-7 text-body-secondary text-center">Hold tight! Generating report...</p>
             </div>
-            <CButton color="info" class="px-4 py-2 text-white w-25 fs-8 mx-auto mt-1" @click="handleGenerateReport" :disabled="generateBtnLoading"><CIcon icon="cil-reload" v-if="!generateBtnLoading" /> <ButtonSpinner v-if="generateBtnLoading" size="small" bgColor="#000000" />{{ generateBtnLoading ? 'Generating...' : 'Generate Report' }}</CButton>
-            <CButton color="dark" class="px-4 py-2 w-25 fs-8 mx-auto mt-2" @click="handleGoToStep('checklist')"><CIcon icon="cil-arrow-left" /> Go Back</CButton>
+            <CButton color="info" class="px-4 py-2 text-white w-25 fs-8 mx-auto mt-1 btn-hover-primary" @click="handleGenerateReport" :disabled="generateBtnLoading"><CIcon icon="cil-reload" v-if="!generateBtnLoading" /> <ButtonSpinner v-if="generateBtnLoading" size="small" bgColor="#000000" />{{ generateBtnLoading ? ' Generating...' : 'Generate Report' }}</CButton>
+            <CButton color="dark" class="px-4 py-2 w-25 fs-8 mx-auto mt-2 btn-hover-secondary" @click="handleGoToStep('checklist')"><CIcon icon="cil-arrow-left" /> Go Back</CButton>
         </div>
       </div>
     </div>

@@ -39,7 +39,7 @@
                     </div>
                 </CCol>
                 <div class="d-grid mt-5">
-                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit" :disabled="enableSubmit"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Processing...' : 'Verify OTP' }}</CButton>
+                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1 btn-hover-primary" type="submit" :disabled="enableSubmit"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Processing...' : 'Verify OTP' }}</CButton>
                     <p class="term-condition-text mt-3 text-body-secondary text-center" v-if="!isOtpDisabled">Don't receive code? Try new one <CButton @click="resendCode" class=" p-0 text-decoration-underline fs-6"> Resend </CButton></p>
                 </div>
             </CForm>

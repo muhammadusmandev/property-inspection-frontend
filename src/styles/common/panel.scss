@@ -333,6 +333,31 @@ label{
   color: #212529 !important;
 }
 
+/* Primary button hover */
+.btn-hover-primary {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hover-primary:hover {
+  background: var(--self-color-light-dark) !important;
+  border-color: var(--self-color-light-dark) !important;
+}
+
+/* Light / Secondary button hover */
+.btn-hover-secondary {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hover-secondary:hover {
+  background: var(--self-color-primary) !important;
+  border-color: var(--self-color-primary) !important;
+}
+
+.btn-hover-primary,
+.btn-hover-secondary {
+  cursor: pointer;
+}
+
 @media (max-width: 480px) {
   .body-card{
     padding: 2.5rem 1.2rem !important;

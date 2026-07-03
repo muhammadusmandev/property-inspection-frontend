@@ -64,7 +64,7 @@
 
         <!-- Save Button -->
         <div class="form-actions">
-            <CButton class="px-4 self-button create-account-btn mx-auto fs-8 btn-save" type="submit" :disabled="btnLoading"> <CIcon icon="cil-user" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Changing...' : 'Change Password' }} </CButton>
+            <CButton class="px-4 self-button create-account-btn mx-auto fs-8 btn-hover-primary btn-save" type="submit" :disabled="btnLoading"> <CIcon icon="cil-user" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Changing...' : 'Change Password' }} </CButton>
         </div>
     </CForm>
   </div>

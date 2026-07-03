@@ -85,7 +85,7 @@
                     <!-- ADD NEW ROW BUTTON -->
                     <CTableRow>
                         <CTableDataCell colspan="7" class="text-center py-3">
-                            <CButton class="px-4 py-1 self-button mx-auto d-inline-block fs-8" @click="addNewRow">
+                            <CButton class="px-4 py-1 self-button mx-auto d-inline-block fs-8 btn-hover-primary" @click="addNewRow">
                                 + Add New Contact
                             </CButton>
                         </CTableDataCell>

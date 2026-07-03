@@ -12,10 +12,10 @@
             <p>Associate properties to your clients for easy management</p>
           </div>
           <div class="text-end pb-4 col-md-6">
-            <CButton class="px-4 self-bg-primary self-color-tertiary fs-8" as="a" href="/inspector/clients/add_client">
+            <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 btn-hover-primary" as="a" href="/inspector/clients/add_client">
               <CIcon icon="cil-plus" /> Add New Client
             </CButton>
-            <CButton class="ms-2 px-4 self-bg-light-dark self-color-tertiary fs-8" @click="refreshDT"><CIcon icon="cil-reload" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Refreshing...' : 'Refresh' }} </CButton>
+            <CButton class="ms-2 px-4 self-bg-light-dark self-color-tertiary fs-8 btn-hover-secondary" @click="refreshDT"><CIcon icon="cil-reload" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Refreshing...' : 'Refresh' }} </CButton>
           </div>
       </div>
 
@@ -64,7 +64,7 @@
               </div>
           </div>
           <div class="text-end col-md-3 search-btn">
-            <CButton class="px-4 self-bg-light-dark self-color-tertiary fs-8" type="submit">
+            <CButton class="px-4 self-bg-light-dark self-color-tertiary fs-8 btn-hover-secondary" type="submit">
               <CIcon icon="cil-zoom" v-if="!btnLoading1" /> <ButtonSpinner v-if="btnLoading1" size="small" bgColor="#000000" /> {{ btnLoading1 ? 'Searching...' : 'Search Property' }} 
             </CButton>
           </div>

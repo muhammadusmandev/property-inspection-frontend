@@ -115,18 +115,18 @@
             </div>
           </div>
           <br>
-          <CBadge class="px-4 py-2" style="border-radius: 25px; cursor: pointer" color="info" @click="visibleShowImagesUpload(defectId)">
+          <CBadge class="px-4 py-2 btn-hover-primary" style="border-radius: 25px; cursor: pointer" color="info" @click="visibleShowImagesUpload(defectId)">
             <CIcon icon="cil-camera" /> {{ selectedImages.length > 0 ? 'Re-Select Photos' : 'Attach More Photos' }}
           </CBadge>
         </CCol>
 
         <!-- Buttons -->
         <div class="d-grid mt-4 mb-3">
-          <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit" :disabled="btnLoading">
+          <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1 btn-hover-primary" type="submit" :disabled="btnLoading">
             <CIcon icon="cilBug" v-if="!btnLoading" /> 
             {{ btnLoading ? 'Updating...' : 'Update Defect' }}
           </CButton>
-          <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2" @click="closeModal">
+          <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2 btn-hover-secondary" @click="closeModal">
             <CIcon icon="cilX" class="me-1" /> Close
           </CButton>
         </div>

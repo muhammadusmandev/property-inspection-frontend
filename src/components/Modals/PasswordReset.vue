@@ -35,7 +35,7 @@
                     </CCol>
                 </CCol>
                 <div class="d-grid mt-5">
-                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1" type="submit"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Sending...' : 'Reset Password' }}</CButton></div>
+                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1 btn-hover-primary" type="submit"> <CIcon icon="cilUserPlus" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Sending...' : 'Reset Password' }}</CButton></div>
             </CForm>
         </CModalBody>
     </CModal>

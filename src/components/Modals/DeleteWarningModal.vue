@@ -25,8 +25,10 @@
                     </div>
                 </CCol>
                 <div class="d-grid mt-4 mb-3">
-                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-1" @click="handleDelete" :disabled="btnLoading"><CIcon icon="cil-trash" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" />{{ btnLoading ? 'Deleting...' : 'Delete' }}</CButton>
-                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-2" @click="closeModal">Cancel</CButton>
+                    <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-1 btn-hover-primary" @click="handleDelete" :disabled="btnLoading"><CIcon icon="cil-trash" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" />{{ btnLoading ? 'Deleting...' : 'Delete' }}</CButton>
+                    <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-2 btn-hover-primary" @click="closeModal">
+                        <CIcon icon="cilX" class="me-1" /> Cancel
+                    </CButton>
                 </div>
             </div>
         </CModalBody>

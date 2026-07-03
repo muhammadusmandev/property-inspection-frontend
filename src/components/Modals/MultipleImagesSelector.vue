@@ -26,7 +26,7 @@
                     <CImage :src="uploadImgIcon" alt="Upload Image Icon" width="120" height="120" />
                     <div class="fs-7">
                         Drag & Drop images here <br> <span class="fw-bold">OR</span> <br>
-                        <CButton @click="triggerImgInput" class="fs-8 btn-info text-white mt-2 px-3">Browse Files</CButton>
+                        <CButton @click="triggerImgInput" class="fs-8 btn-info text-white mt-2 px-3 btn-hover-primary">Browse Files</CButton>
                         <p class="mt-3 fs- text-secondary"><b>File Formats:</b> jpg, jpeg, png, gif, webp <b>Max File Size:</b> 5MB</p>
                     </div>
 
@@ -49,8 +49,8 @@
                 </div>
             </div>
             <div class="d-flex mt-4 mb-3 gap-2 justify-content-center align-items-center">
-                <CButton class="d-inline-block px-4 py-2 fs-7 self-button" @click="imageSelected"><CIcon icon="cil-cloud-upload" /> Select</CButton>
-                <CButton color="dark" class="d-inline-block px-4 py-2 fs-7" @click="closeModal">Close</CButton>
+                <CButton class="d-inline-block px-4 py-2 fs-7 self-button btn-hover-primary" @click="imageSelected"><CIcon icon="cil-cloud-upload" /> Select</CButton>
+                <CButton color="dark" class="d-inline-block px-4 py-2 fs-7 btn-hover-secondary" @click="closeModal"><CIcon icon="cilX" class="me-1" /> Close</CButton>
             </div>
         </CModalBody>
     </CModal>

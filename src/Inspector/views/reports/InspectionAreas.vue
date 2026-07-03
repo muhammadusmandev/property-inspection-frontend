@@ -8,9 +8,9 @@
         <p class="text-secondary fs-7">Manage selected template areas and custom inspection areas</p>
       </div>
       <div class="my-3 text-end">
-        <CButton class="px-3 py-2 bg-dark text-white" style="border-radius: 25px; font-size: 13px;"
+        <CButton class="px-3 py-2 bg-dark text-white btn-hover-secondary" style="border-radius: 25px; font-size: 13px;"
           @click="visibleAddNewArea()">
-          <CIcon icon="cil-plus" size="sm" /> Add Inpsection Area
+          <CIcon icon="cil-plus" size="sm" /> Add Inspection Area
         </CButton>
       </div>
     </div>
@@ -30,7 +30,7 @@
               <ButtonSpinner v-if="uploadBtnLoading" size="small" bgColor="#000000" /> {{ uploadBtnLoading ?
               'Uploading...' : 'Upload ' + selectedImages.length + ' Selected Photos' }}
             </CButton>
-            <CButton class="px-3 py-1 h-100 text-white" v-else
+            <CButton class="px-3 py-1 h-100 text-white btn-hover-primary" v-else
               style="border-radius: 25px; cursor: pointer; font-size: 0.78rem" color="info"
               @click="visibleShowImagesUpload(area.id)">
               <CIcon icon="cil-camera" /> Attach Photos
@@ -44,8 +44,8 @@
                 </svg>
               </CDropdownToggle>
               <CDropdownMenu placement="bottom-end">
-                <CDropdownItem @click="handleShowUpdateModal(area.id)">Edit</CDropdownItem>
-                <CDropdownItem @click="handleShowDeleteModal(area.id, 'area')">Delete</CDropdownItem>
+                <CDropdownItem class="btn-hover-secondary" @click="handleShowUpdateModal(area.id)">Edit</CDropdownItem>
+                <CDropdownItem class="btn-hover-secondary" @click="handleShowDeleteModal(area.id, 'area')">Delete</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           </div>
@@ -147,10 +147,10 @@
                 </p>
               </CTableDataCell>
               <CTableDataCell style="width: 10%;" class="fs-8 text-secondary">
-                <span class="badge bg-dark" style="cursor: pointer;" @click="handleShowDefectUpdateModal(defect.id)">
+                <span class="badge bg-dark form-record-edit-btn" style="cursor: pointer;" @click="handleShowDefectUpdateModal(defect.id)">
                   <CIcon icon="cil-pen" />
                 </span><br>
-                <span class="badge bg-danger mt-1" style="cursor: pointer;"
+                <span class="badge bg-danger mt-1 form-record-delete-btn" style="cursor: pointer;"
                   @click="handleShowDeleteModal(defect.id, 'defect')">
                   <CIcon icon="cil-x" />
                 </span>
@@ -162,7 +162,7 @@
           No Defects Added
         </h5>
         <div class="d-block text-center">
-          <CButton color="primary" class="px-4 py-1 self-button mx-auto d-inline-block fs-8"
+          <CButton color="primary" class="px-4 py-1 self-button mx-auto d-inline-block fs-8 btn-hover-primary"
             @click="visibleAddAreaDefects(area.id)">
             <CIcon icon="cil-warning" /> Add Defect
           </CButton>
