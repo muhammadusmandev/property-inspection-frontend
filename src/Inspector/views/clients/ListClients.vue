@@ -106,7 +106,7 @@
           <Column header="Action" style="height: 44px">
             <template #body="{ data }">
               <div class="d-flex gap-1">
-                <CButton class="badge bg-dark form-record-edit-btn" as="a" :href="`/inspector/clients/client/${data.id}`"><CIcon icon="cil-pen" /></CButton>              
+                <CButton class="badge bg-dark form-record-edit-btn" as="a" :href="`/inspector/clients/client/${data.id}`"><CIcon icon="cil-magnifying-glass" /> OR <CIcon icon="cil-pen" /></CButton>              
               </div>
             </template>
           </Column>

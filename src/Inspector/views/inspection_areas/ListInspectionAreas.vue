@@ -109,7 +109,7 @@
           <Column header="Action" style="height: 44px">
             <template #body="{ data }">
               <div class="d-flex gap-1">
-                <span class="badge bg-dark form-record-edit-btn" v-if="data.is_default == 0" @click="handleShowUpdateModal(data.id)"><CIcon icon="cil-pen" /></span>
+                <span class="badge bg-dark form-record-edit-btn" v-if="data.is_default == 0" @click="handleShowUpdateModal(data.id)"><CIcon icon="cil-magnifying-glass" /> OR <CIcon icon="cil-pen" /></span>
                 <span class="badge bg-danger form-record-delete-btn" v-if="data.is_default == 0" @click="handleShowDeleteModal(data.id)"><CIcon icon="cil-x" /></span>
               </div>
             </template>
