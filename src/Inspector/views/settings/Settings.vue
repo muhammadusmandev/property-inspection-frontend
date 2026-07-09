@@ -49,9 +49,12 @@
 </template>
 
 <script setup>
-  import { ref } from 'vue'
+  import { ref, watch } from 'vue'
+  import { useRoute } from 'vue-router'
   import Profile from '@/inspector/views/settings/Profile.vue'
   import Password from '@/inspector/views/settings/Password.vue'
+
+  const route = useRoute()
 
   const activeTab = ref("Profile")
 
@@ -66,6 +69,15 @@
     "Profile": "Manage your personal information and contact preferences.",
     "Password": "Update your password to secure your account.",
   }
+
+  // Automatically select the tab based on URL query
+    watch(
+      () => route.query.tab,
+      (tab) => {
+        activeTab.value = tab === 'password' ? 'Password' : 'Profile'
+      },
+      { immediate: true }
+    )
 </script>
 
 <style scoped>

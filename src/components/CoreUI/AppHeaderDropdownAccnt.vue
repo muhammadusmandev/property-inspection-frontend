@@ -4,6 +4,9 @@
       <CAvatar :src="authStore?.user?.avatar_url ? createServerImageURL(authStore?.user?.avatar_url) : (authStore?.user?.gender === 'female' ? femaleAvatar : maleAvatar)"  size="md" />
     </CDropdownToggle>
     <CDropdownMenu class="pt-2">
+      <CDropdownItem class="py-2 fs-8" as="a" href="/inspector/settings?tab=password">
+        <CIcon icon="cil-lock-locked" /> Change Password
+      </CDropdownItem>
       <CDropdownItem class="py-2 fs-8" as="a" href="/inspector/settings"> <CIcon icon="cil-settings" /> Settings </CDropdownItem>
       <CDropdownDivider />
       <CDropdownItem> 
