@@ -49,14 +49,13 @@
 </template>
 
 <script setup>
-  import { ref, watch } from 'vue'
-  import { useRoute } from 'vue-router'
+  import { ref, watch, computed } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
   import Profile from '@/inspector/views/settings/Profile.vue'
   import Password from '@/inspector/views/settings/Password.vue'
 
   const route = useRoute()
-
-  const activeTab = ref("Profile")
+  const router = useRouter()
 
   // Tabs
   const tabs = [
@@ -71,13 +70,19 @@
   }
 
   // Automatically select the tab based on URL query
-    watch(
-      () => route.query.tab,
-      (tab) => {
-        activeTab.value = tab === 'password' ? 'Password' : 'Profile'
-      },
-      { immediate: true }
-    )
+  const activeTab = computed({
+    get() {
+      return route.query.tab === 'password' ? 'Password' : 'Profile'
+    },
+    set(value) {
+      router.replace({
+        query: {
+          ...route.query,
+          tab: value === 'Password' ? 'password' : 'profile'
+        }
+      })
+    }
+  })
 </script>
 
 <style scoped>
