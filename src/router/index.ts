@@ -61,8 +61,19 @@ router.beforeEach(async (to, from, next) => {
   next()
 })
 
-router.afterEach(() => {
+router.afterEach((to) => {
   NProgress.done()
+
+  let title = to.meta.title || 'Dashboard'
+
+  // Settings password tab
+  if (to.name === 'inspector.settings' && to.query.tab === 'password') {
+    title = 'Change Password'
+  } else if (to.name === 'inspector.settings' && to.query.tab === 'profile') {
+    title = 'Profile'
+  }
+
+  document.title = `${title} | Inspexly App`
 })
 
 router.onError(() => {
