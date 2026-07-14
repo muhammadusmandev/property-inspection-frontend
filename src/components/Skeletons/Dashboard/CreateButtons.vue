@@ -12,13 +12,16 @@
             <CButton color="dark" class="text-white mt-3 px-5 py-3 fs-8 ms-2 border-0 shimmer">
                 
             </CButton>
+            <CButton color="dark" class="text-white mt-3 px-5 py-3 fs-8 ms-2 border-0 shimmer">
+            
+            </CButton>
         </div>
     </CRow>
 </template>
 
 <style>
     .dashboard-create-btns-container{
-        min-height: 400px;
+        min-height: 275px;
     }
 
     .shimmer {

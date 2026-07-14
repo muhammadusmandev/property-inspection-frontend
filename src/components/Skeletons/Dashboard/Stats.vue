@@ -1,6 +1,6 @@
 <template>
     <div>
-        <CCardBody>
+        <CCardBody class="pt-0">
             <CRow class="mb-2 text-center statistics-row">
                 <CCol class="statistics-card shimmer">
                     <CRow class="statistics-card-row">
@@ -50,7 +50,7 @@
 
             <div class="report-overview-skeleton mt-4">
                 <!-- Header Skeleton -->
-                <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
                     <div>
                         <div class="skeleton-title shimmer mb-2"></div>
                         <div class="skeleton-subtitle shimmer"></div>
@@ -109,6 +109,8 @@
         border: 1px solid #e9ecef;
         border-radius: 10px;
         padding: 22px;
+        border: 1px solid #ebebeb;
+        box-shadow: 0 2px 6px 0 rgb(241 241 241 / 65%), 0 2px 6px 0 rgb(214 214 242 / 54%);
     }
 
     .report-status-table {

@@ -19,7 +19,7 @@
       <DashboardStats v-if="loadingStats" />
 
       <!---- Real Stats ---->
-      <CCardBody v-else>
+      <CCardBody class="pt-0" v-else>
         <CRow class="mb-2 text-center statistics-row">
           <CCol class="statistics-card">
             <CRow class="statistics-card-row">
@@ -78,7 +78,7 @@
         <!-- Report Status Overview -->
         <CRow class="mb-2 text-center statistics-row">
           <div class="report-overview mt-4">
-            <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
               <div class="text-start">
                 <h4 class="fw-bold mb-1">Report Status Overview</h4>
                 <p class="text-body-secondary fs-7 mb-0">
@@ -150,6 +150,10 @@
           <CButton color="dark" class="text-white mt-3 px-4 py-2 fs-8 ms-2 btn-hover-secondary" as="a"
             href="/inspector/clients/add_client">
             <CIcon icon="cilUser" /> Add New Client
+          </CButton>
+          <CButton color="dark" class="text-white mt-3 px-4 py-2 fs-8 ms-2 btn-hover-secondary" as="a"
+            href="/inspector/reports">
+            <CIcon icon="cilDescription" /> Manage Reports
           </CButton>
         </div>
       </CRow>
@@ -251,6 +255,8 @@
     border: 1px solid #e9ecef;
     border-radius: 10px;
     padding: 22px;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 2px 6px 0 rgb(241 241 241 / 65%), 0 2px 6px 0 rgb(214 214 242 / 54%);
   }
 
   .report-status-table {
@@ -319,7 +325,7 @@
   }
 
   .dashboard-create-btns-container {
-    min-height: 400px;
+    min-height: 275px;
     display: flex;
     flex-direction: column;
     justify-content: center;
