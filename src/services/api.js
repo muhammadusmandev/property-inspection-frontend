@@ -22,7 +22,7 @@ export const getProperties = ({}, params) => axiosInstance.get(`/properties/${pa
 
 // Clients
 export const addClient = (data, {}, config) => axiosInstance.post('/clients', data, { ...config })
-export const updateClient = (data, id) => axiosInstance.put(`/clients/${id}`, data)
+export const updateClient = (data, id, config) => axiosInstance.post(`/clients/${id}`, data, { ...config })
 export const getClient = ({}, id) => axiosInstance.get(`/clients/${id}`)
 export const deleteClient = ({}, id) => axiosInstance.delete(`/clients/${id}`)
 export const getInspectorClients = ({}, params) => axiosInstance.get(`/clients/${params}`)
