@@ -10,15 +10,22 @@
         </div>
 
         <!-- Checklist Groups -->
-        <div v-for="i in 3" :key="i" class="mb-4 border py-3 px-4 group">
+        <div class="row">
 
-            <!-- Group Title -->
-            <div class="shimmer skeleton-group-title mb-3"></div>
+            <div v-for="i in 6" :key="i" class="col-12 col-md-6 mb-4">
+                <div class="border py-3 px-4 group h-100">
 
-            <!-- Items -->
-            <div v-for="j in 5" :key="j" class="d-flex justify-content-between align-items-center py-1">
-                <div class="shimmer skeleton-item-text"></div>
-                <div class="shimmer skeleton-switch"></div>
+                    <!-- Group Title -->
+                    <div class="shimmer skeleton-group-title mb-3"></div>
+
+                    <!-- Items -->
+                    <div v-for="j in 5" :key="j"
+                        class="d-flex justify-content-between align-items-center py-2 checklist-item">
+                        <div class="shimmer skeleton-item-text"></div>
+                        <div class="shimmer skeleton-switch"></div>
+                    </div>
+
+                </div>
             </div>
 
         </div>
@@ -54,6 +61,11 @@
         height: 18px;
     }
 
+    .checklist-item {
+        border-bottom: 1px solid #f0f0f0;
+        gap: 12px;
+    }
+
     .skeleton-item-text {
         width: 60%;
         height: 14px;
@@ -63,5 +75,19 @@
         width: 38px;
         height: 20px;
         border-radius: 10px;
+        background-color: #e0e0e0;
+        flex-shrink: 0;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 767.98px) {
+        .skeleton-subtitle {
+            width: 220px;
+            max-width: 100%;
+        }
+
+        .skeleton-item-text {
+            width: 65%;
+        }
     }
 </style>
