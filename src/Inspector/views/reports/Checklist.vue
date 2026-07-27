@@ -3,26 +3,34 @@
     <div class="d-flex justify-content-between align-items-center mb-4 mt-4 p-4" style="border: 1px solid #e0e0e0">
       <div>
         <h3>Inspection Checklist</h3>
-        <p class="text-secondary fs-7">Manage inspection checklist what item need to add</p>
-      </div>
-      <div class="my-3 text-end">
-        
+        <p class="text-secondary fs-7 mb-0">
+          Manage inspection checklist what item need to add
+        </p>
       </div>
     </div>
 
     <!-- Checklist Items -->
-    <div class="mb-4 border py-3 px-4" v-for="(group, type) in groupedChecklist" :key="type">
-      <h5>{{ type }}</h5>
-      <div class="d-flex justify-content-between align-items-center py-1" v-for="item in group" :key="item.label">
-        <span class="fs-8 text-secondary">{{ item.label }}</span>
-        <CFormSwitch v-model="item.checked" @change="handleUpdateChecklistItem(item)" />
+    <!-- Checklist Groups -->
+    <div class="row">
+      <div class="col-12 col-md-6 mb-4" v-for="(group, type) in groupedChecklist" :key="type">
+        <div class="border py-3 px-4 h-100">
+          <h5>{{ type }}</h5>
+    
+          <div class="d-flex justify-content-between align-items-center py-1" v-for="item in group" :key="item.label">
+            <span class="fs-8 text-secondary">{{ item.label }}</span>
+    
+            <CFormSwitch v-model="item.checked" :style="{'--cui-form-switch-checked-bg': '#02aad3', '--cui-primary': '#02aad3'}" @change="handleUpdateChecklistItem(item)" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
   <div class="d-flex flex-column justify-content-center mt-5 mx-auto" style="width: fit-content" v-else>
     <h3 class="mb-4 self-color-primary">
       <CIcon icon="cil-lock-locked" size="xl" /> Report Locked
     </h3>
+
     <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 w-auto ms-4" @click="handleGoToStep('download')">
       <CIcon icon="cil-cloud-download" /> Download Report
     </CButton>
@@ -90,5 +98,5 @@
 </script>
 
 <style scoped>
-
+ 
 </style>
