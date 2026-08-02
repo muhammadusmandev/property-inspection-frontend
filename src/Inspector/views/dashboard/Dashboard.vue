@@ -308,16 +308,16 @@
     border-top: 3px solid #3b82f6 !important;
   }
 
-  .status-ready_to_send {
-    border-top: 3px solid #06b6d4 !important;
-  }
-
   .status-waiting_for_signature {
     border-top: 3px solid #a855f7 !important;
   }
 
   .status-completed {
     border-top: 3px solid #22c55e !important;
+  }
+
+  .status-cancelled {
+    border-top: 3px solid #ef4444 !important;
   }
 
   .report-status-table tbody tr:hover {

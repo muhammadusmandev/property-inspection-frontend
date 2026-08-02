@@ -239,10 +239,6 @@
       label: 'In Progress',
       class: 'bg-info'
     },
-    ready_to_send: {
-      label: 'Ready to Send',
-      class: 'bg-primary'
-    },
     waiting_for_signature: {
       label: 'Waiting for Signature',
       class: 'bg-warning text-dark'
@@ -250,6 +246,10 @@
     completed: {
       label: 'Completed',
       class: 'bg-success'
+    },
+    cancelled: {
+      label: 'Cancelled',
+      class: 'bg-danger'
     }
   }
 
