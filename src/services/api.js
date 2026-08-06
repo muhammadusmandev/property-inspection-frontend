@@ -66,6 +66,7 @@ export const updateChecklistItem = (data) => axiosInstance.put(`/update-report-i
 export const generateReport = ({}, id) => axiosInstance.put(`/generate-report/${id}`)
 export const checkReportStatus = ({}, id) => axiosInstance.get(`/check-report-status/${id}`)
 export const saveReportSignature = (data, id) => axiosInstance.post(`/save-report-signature/${id}`, data)
+export const sendContactsReport = ({}, id) => axiosInstance.put(`/send-report/${id}`)
 
 // Report Inspection Areas
 export const getReportInspectionArea= ({}, id) => axiosInstance.get(`/report-inspection-areas/${id}`)

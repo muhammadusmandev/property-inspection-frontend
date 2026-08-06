@@ -17,6 +17,7 @@
                         <CTableHeaderCell style="width: 20%;">Contact Type</CTableHeaderCell>
                         <CTableHeaderCell style="width: 15%;">Phone</CTableHeaderCell>
                         <CTableHeaderCell style="width: 10%;" class="text-center">Signee</CTableHeaderCell>
+                        <CTableHeaderCell style="width: 10%;" class="text-center">Deliver</CTableHeaderCell>
                         <CTableHeaderCell style="width: 10%;" class="text-center">Actions</CTableHeaderCell>
                     </CTableRow>
                 </CTableHead>
@@ -39,18 +40,19 @@
 
                         <!-- CONTACT TYPE -->
                         <CTableDataCell>
-                            <CFormSelect v-if="contact.isEditing" v-model="contact.contact_type" style="height: 41px" required >
+                            <CFormSelect v-if="contact.isEditing" v-model="contact.contact_type" style="height: 41px"
+                                required>
                                 <option v-for="type in contactTypes" :key="type" :value="type">
                                     {{ formatContactType(type) }}
                                 </option>
                             </CFormSelect>
-                            <span class="fs-8 text-secondary" v-else>{{ formatContactType(contact.contact_type) }}</span>
+                            <span class="fs-8 text-secondary" v-else>{{ formatContactType(contact.contact_type)
+                                }}</span>
                         </CTableDataCell>
 
                         <!-- PHONE -->
                         <CTableDataCell>
-                            <CFormInput v-if="contact.isEditing" v-model="contact.phone"
-                                placeholder="Phone" required />
+                            <CFormInput v-if="contact.isEditing" v-model="contact.phone" placeholder="Phone" required />
                             <span class="fs-8 text-secondary" v-else>{{ contact.phone }}</span>
                         </CTableDataCell>
 
@@ -59,10 +61,16 @@
                             <CFormCheck type="checkbox" v-model="contact.can_sign" :disabled="!contact.isEditing" />
                         </CTableDataCell>
 
+                        <!-- Deliver -->
+                        <CTableDataCell class="text-center">
+                            <CFormCheck type="checkbox" v-model="contact.can_deliver" :disabled="!contact.isEditing" />
+                        </CTableDataCell>
+
                         <!-- ACTIONS -->
                         <CTableDataCell class="text-center actions-btns">
                             <div class="d-flex gap-1">
-                                <span class="badge bg-dark" v-if="contact.isEditing && contact.isNew" @click="saveContact(contact)">
+                                <span class="badge bg-dark" v-if="contact.isEditing && contact.isNew"
+                                    @click="saveContact(contact)">
                                     <CIcon icon="cil-save" /> Save
                                 </span>
                                 <span class="badge bg-dark" v-else-if="contact.isEditing" @click="saveContact(contact)">
@@ -85,7 +93,8 @@
                     <!-- ADD NEW ROW BUTTON -->
                     <CTableRow>
                         <CTableDataCell colspan="7" class="text-center py-3">
-                            <CButton class="px-4 py-1 self-button mx-auto d-inline-block fs-8 btn-hover-primary" @click="addNewRow">
+                            <CButton class="px-4 py-1 self-button mx-auto d-inline-block fs-8 btn-hover-primary"
+                                @click="addNewRow">
                                 + Add New Contact
                             </CButton>
                         </CTableDataCell>
@@ -93,19 +102,29 @@
 
                 </CTableBody>
             </CTable>
+
+            <div class="d-flex justify-content-end mt-4">
+                <CButton color="primary" class="px-4" :disabled="sending || !canSendReport" @click="sendReport">
+                    <CSpinner v-if="sending" size="sm" class="me-2" />
+                    <CIcon v-else icon="cil-paper-plane" class="me-2" />
+
+                    {{ sending ? 'Sending...' : 'Send Report & Signature Requests' }}
+                </CButton>
+            </div>
         </div>
     </div>
 </template>
 
 <script setup>
-    import { reactive, onBeforeMount  } from 'vue'
+    import { ref, reactive, onBeforeMount, computed } from 'vue'
     import { useRoute } from 'vue-router'
-    import { getReportContacts, addReportContact, updateReportContact, deleteReportContact } from '@/services/api'
+    import { getReportContacts, addReportContact, updateReportContact, deleteReportContact, sendContactsReport } from '@/services/api'
     import { useApi } from '@/composables/useApi'
     import { toastNotifications } from '@/composables/toastNotifications'
 
     const contacts = reactive([])
     const route = useRoute()
+    const sending = ref(false)
     const reportId = route.params.id
     const { showToast } = toastNotifications()
 
@@ -132,6 +151,7 @@
     const { execute: addReportContactExecute } = useApi(addReportContact, false)
     const { execute: updateReportContactExecute } = useApi(updateReportContact, false)
     const { execute: deleteReportContactExecute } = useApi(deleteReportContact, false)
+    const { execute: sendReportExecute } = useApi(sendContactsReport, false)
 
     onBeforeMount(async () => {
         await execute({ pathParams: [reportId] })
@@ -155,11 +175,21 @@
             phone: "",
             contact_type: "tenant",
             can_sign: false,
+            can_deliver: false,
             isEditing: true,
             isNew: true,
             backup: {},
         })
     }
+
+    const canSendReport = computed(() => {
+        return contacts.length > 0 &&
+            contacts.every(c => !c.isNew && !c.isEditing) &&
+            contacts.some(c => c.can_deliver || c.can_sign) &&
+            contacts
+                .filter(c => c.can_deliver || c.can_sign)
+                .every(c => c.email)
+    })
 
     function editContact(contact) {
         contact.backup = { ...contact }
@@ -170,16 +200,19 @@
         try {
             // New Contact
             if (contact.isNew) {
-                const response = await addReportContactExecute({ payload: {
-                    report_id: reportId,
-                    name: contact.name,
-                    email: contact.email,
-                    phone: contact.phone,
-                    contact_type: contact.contact_type,
-                    can_sign: contact.can_sign,
-                } })
+                const response = await addReportContactExecute({
+                    payload: {
+                        report_id: reportId,
+                        name: contact.name,
+                        email: contact.email,
+                        phone: contact.phone,
+                        contact_type: contact.contact_type,
+                        can_sign: contact.can_sign,
+                        can_deliver: contact.can_deliver,
+                    }
+                })
 
-                if(response.success === true){
+                if (response.success === true) {
                     showToast('success', 'Contact saved successfully!')
                     contact.isNew = false
                     contact.isEditing = false
@@ -197,11 +230,12 @@
                     phone: contact.phone,
                     contact_type: contact.contact_type,
                     can_sign: contact.can_sign,
+                    can_deliver: contact.can_deliver,
                 }
 
                 const response = await updateReportContactExecute({ payload: payload, pathParams: [reportId] })
 
-                if(response.success === true){
+                if (response.success === true) {
                     showToast('success', 'Contact updated successfully!')
                     contact.isEditing = false
                     contact.backup = {}
@@ -254,10 +288,40 @@
             showToast('error', 'Failed to delete contact.')
         }
     }
+
+    async function sendReport() {
+        if (!canSendReport.value) {
+            showToast('error', 'Please save all contacts and configure recipients.')
+            return
+        }
+
+        if (!window.confirm(
+            'Are you sure you want to send the report and signature requests?'
+        )) {
+            return
+        }
+
+        try {
+            sending.value = true
+
+            const response = await sendReportExecute({
+                pathParams: [reportId]
+            })
+
+            if (response.success === true) {
+                showToast('success', 'Report and signature requests sent successfully!')
+            }
+
+        } catch (error) {
+            showToast('error', error?.message || 'Failed to send report.')
+        } finally {
+            sending.value = false
+        }
+    }
 </script>
 
 <style scoped>
-    .actions-btns .badge{
+    .actions-btns .badge {
         cursor: pointer;
     }
 </style>

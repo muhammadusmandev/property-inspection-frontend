@@ -38,6 +38,7 @@
         </div>
 
         <!-- Content Area -->
+        <!-- Todo: Don't allowed to access contacts directly before report generation -->
         <div class="wizard-content">
            <!-- Step 1 -->
           <div v-if="currentStep === 'inspection_area'" class="content-step active">
