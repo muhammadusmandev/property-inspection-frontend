@@ -61,7 +61,7 @@
           <!-- Step 4 -->
           <div v-if="currentStep === 'contacts'" class="content-step active">
             <ContactsSkeleton v-if="stepLoading.contacts" />
-            <Contacts @goToStep="goToStep" />
+            <Contacts :reportData="reportData" @goToStep="goToStep" />
           </div>
 
           <!-- Step 5 -->

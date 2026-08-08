@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="reportData?.locked_at">
         <div class="d-flex justify-content-between align-items-center mb-4 mt-4 p-4" style="border: 1px solid #e0e0e0">
             <div>
                 <h3>Contacts</h3>
@@ -113,6 +113,14 @@
             </div>
         </div>
     </div>
+
+    <div class="d-flex flex-column justify-content-center mt-5 mx-auto" style="width: fit-content" v-else>
+        <h3 class="mb-4 self-color-primary">First generate report to Add Contact For Sign and Report Delivery as Viewer</h3>
+        <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 w-auto ms-4 btn-hover-primary"
+            @click="handleGoToStep('generate')">
+            <CIcon icon="cil-reload" /> Generate Report
+        </CButton>
+    </div>
 </template>
 
 <script setup>
@@ -127,6 +135,7 @@
     const sending = ref(false)
     const reportId = route.params.id
     const { showToast } = toastNotifications()
+    const props = defineProps({ reportData: Object })
 
     const contactTypes = [
         'landlord',
