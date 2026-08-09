@@ -1,7 +1,7 @@
 <template>
   <!---- Skeleton ---->
   <ViewReportSkeleton v-if="pageLoading" />
-  
+
   <!---- Real ---->
   <div v-else class="view-report-container">
     <div class="wizard-container">
@@ -9,29 +9,31 @@
       <div>
         <h2 v-if="pageHeading" class="page-heading">{{ pageHeading }}</h2>
         <div class="d-flex report-data mt-4">
-          <h6 class="report-date text-secondary"><CIcon icon="cil-house" /><span class="text-dark"> Property Name - </span>{{ reportData?.property?.name || 'N/A' }}</h6>
+          <h6 class="report-date text-secondary">
+            <CIcon icon="cil-house" /><span class="text-dark"> Property Name - </span>{{ reportData?.property?.name ||
+            'N/A' }}
+          </h6>
         </div>
         <div class="d-flex report-data mt-4">
-          <h6 class="report-date text-secondary"><CIcon icon="cil-calendar" /><span class="text-dark"> Report Date - </span>{{ reportData?.report_date ? localeAwareLongDateFormat(reportData?.report_date) : 'N/A' }}</h6>
-          <h6 class="report-type text-secondary"><CIcon icon="cil-tag" /><span class="text-dark"> Report Type - </span><span class="text-capitalize">{{ reportData?.type || 'N/A'  }}</span></h6>
+          <h6 class="report-date text-secondary">
+            <CIcon icon="cil-calendar" /><span class="text-dark"> Report Date - </span>{{ reportData?.report_date ?
+            localeAwareLongDateFormat(reportData?.report_date) : 'N/A' }}
+          </h6>
+          <h6 class="report-type text-secondary">
+            <CIcon icon="cil-tag" /><span class="text-dark"> Report Type - </span><span class="text-capitalize">{{
+              reportData?.type || 'N/A' }}</span>
+          </h6>
         </div>
         <!-- Header with Step Indicators -->
         <div class="wizard-header mt-4">
           <div v-for="(step, i) in steps" :key="step.id" class="step-wrapper">
-            <button
-              class="step-btn"
-              :class="{
+            <button class="step-btn" :class="{
                 active: currentStep === step.id,
                 completed: steps.findIndex(s => s.id === currentStep) > i
-              }"
-              @click="goToStep(step.id)"
-            >
+              }" @click="goToStep(step.id)">
               {{ i + 1 }}
             </button>
-            <div
-              class="step-label text-secondary"
-              :class="{ active: currentStep === step.id }"
-            >
+            <div class="step-label text-secondary" :class="{ active: currentStep === step.id }">
               {{ step.label }}
             </div>
           </div>
@@ -40,7 +42,7 @@
         <!-- Content Area -->
         <!-- Todo: Don't allowed to access contacts directly before report generation -->
         <div class="wizard-content">
-           <!-- Step 1 -->
+          <!-- Step 1 -->
           <div v-if="currentStep === 'inspection_area'" class="content-step active">
             <InspectionAreasSkeleton v-if="stepLoading.inspection_area" />
             <InspectionAreas v-else :reportData="reportData" @goToStep="goToStep" />
@@ -77,7 +79,7 @@
 
 <script setup lang="ts">
   import { ref, reactive, onBeforeMount, computed } from 'vue'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { toastNotifications } from '@/composables/toastNotifications'
   import InspectionAreas from '@/inspector/views/reports/InspectionAreas.vue'
   import Checklist from '@/inspector/views/reports/Checklist.vue'
@@ -91,7 +93,7 @@
   import ContactsSkeleton from '@/components/Skeletons/Reports/ContactsSkeleton.vue'
   import DownloadSkeleton from '@/components/Skeletons/Reports/DownloadSkeleton.vue'
   import { localeAwareLongDateFormat } from '@/utils/datetimeFormatter'
-  import { 
+  import {
     getReport
   } from '@/services/api'
   import { useApi } from '@/composables/useApi'
@@ -105,20 +107,38 @@
 
   const loaders = [loading]
 
-    const pageLoading = computed(() =>
-      loaders.some(loader => loader.value)
-    )
+  const pageLoading = computed(() =>
+    loaders.some(loader => loader.value)
+  )
 
   onBeforeMount(async () => {
     await execute1({ pathParams: [reportId] })
     setupPageFieldsData();
   })
 
-  function setupPageFieldsData(){
+  function setupPageFieldsData() {
     pageHeading.value = reportData.value.title
   }
 
-  const currentStep = ref('inspection_area')
+  const router = useRouter()
+
+  // Automatically select the step based on URL query
+  const currentStep = computed({
+    get() {
+      const tab = route.query.tab
+      return steps.some(step => step.id === tab)
+        ? tab
+        : 'inspection_area'
+    },
+    set(value) {
+      router.replace({
+        query: {
+          ...route.query,
+          tab: value
+        }
+      })
+    }
+  })
 
   const steps = [
     { id: 'inspection_area', label: "Inspection Area" },
@@ -137,6 +157,8 @@
   })
 
   const goToStep = (step) => {
+    if (!steps.some(s => s.id === step)) return
+    
     stepLoading[step] = true
     currentStep.value = step
     setTimeout(() => {
@@ -153,7 +175,7 @@
     text-align: center;
   }
 
-  .report-data{
+  .report-data {
     justify-content: center;
     gap: 55px;
   }
@@ -168,7 +190,7 @@
     background: #fbfbfb;
   }
 
-  .table th{
+  .table th {
     font-weight: 500;
     color: #5e5e5e;
     font-size: 0.86rem;
@@ -187,7 +209,7 @@
     gap: 25px;
   }
 
-  .wizard-header .step-wrapper{
+  .wizard-header .step-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -238,7 +260,7 @@
     font-size: 0.85rem;
   }
 
-  .step-btn.active ~ .step-label,
+  .step-btn.active~.step-label,
   .step-label.active {
     color: #212529;
     font-weight: 600;
@@ -263,6 +285,7 @@
       opacity: 0;
       transform: translateY(10px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
