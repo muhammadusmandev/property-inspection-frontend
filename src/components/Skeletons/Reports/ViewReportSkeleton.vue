@@ -18,7 +18,7 @@
 
                 <!-- Steps -->
                 <div class="wizard-header mt-4">
-                    <div v-for="i in 5" :key="i" class="step-wrapper">
+                    <div v-for="i in 6" :key="i" class="step-wrapper">
                         <div class="shimmer skeleton-radius skeleton-step-btn"></div>
                         <div class="shimmer skeleton-radius skeleton-step-label mt-3"></div>
                     </div>

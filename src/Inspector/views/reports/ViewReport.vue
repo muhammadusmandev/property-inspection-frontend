@@ -47,29 +47,35 @@
             <InspectionAreasSkeleton v-if="stepLoading.inspection_area" />
             <InspectionAreas v-else :reportData="reportData" @goToStep="goToStep" />
           </div>
-
+        
           <!-- Step 2 -->
           <div v-if="currentStep === 'checklist'" class="content-step active">
             <ChecklistSkeleton v-if="stepLoading.checklist" />
             <Checklist :reportData="reportData" @goToStep="goToStep" />
           </div>
-
+        
           <!-- Step 3 -->
           <div v-if="currentStep === 'generate'" class="content-step active">
             <GenerateReportSkeleton v-if="stepLoading.generate" />
             <GenerateReport :reportData="reportData" @goToStep="goToStep" />
           </div>
-
+        
           <!-- Step 4 -->
+          <div v-if="currentStep === 'download'" class="content-step active">
+            <DownloadSkeleton v-if="stepLoading.download" />
+            <Download :reportData="reportData" @goToStep="goToStep" />
+          </div>
+        
+          <!-- Step 5 -->
           <div v-if="currentStep === 'contacts'" class="content-step active">
             <ContactsSkeleton v-if="stepLoading.contacts" />
             <Contacts :reportData="reportData" @goToStep="goToStep" />
           </div>
-
-          <!-- Step 5 -->
-          <div v-if="currentStep === 'download'" class="content-step active">
-            <DownloadSkeleton v-if="stepLoading.download" />
-            <Download :reportData="reportData" @goToStep="goToStep" />
+        
+          <!-- Step 6 -->
+          <div v-if="currentStep === 'finalized'" class="content-step active">
+            <FinalizedSkeleton v-if="stepLoading.finalized" />
+            <Finalized :reportData="reportData" @goToStep="goToStep" />
           </div>
         </div>
       </div>
@@ -86,12 +92,14 @@
   import Contacts from '@/inspector/views/reports/Contacts.vue'
   import Download from '@/inspector/views/reports/Download.vue'
   import GenerateReport from '@/inspector/views/reports/GenerateReport.vue'
+  import Finalized from '@/inspector/views/reports/Finalized.vue'
   import ViewReportSkeleton from '@/components/Skeletons/Reports/ViewReportSkeleton.vue'
   import InspectionAreasSkeleton from '@/components/Skeletons/Reports/InspectionAreasSkeleton.vue'
   import ChecklistSkeleton from '@/components/Skeletons/Reports/ChecklistSkeleton.vue'
   import GenerateReportSkeleton from '@/components/Skeletons/Reports/GenerateReportSkeleton.vue'
   import ContactsSkeleton from '@/components/Skeletons/Reports/ContactsSkeleton.vue'
   import DownloadSkeleton from '@/components/Skeletons/Reports/DownloadSkeleton.vue'
+  import FinalizedSkeleton from '@/components/Skeletons/Reports/FinalizedSkeleton.vue'
   import { localeAwareLongDateFormat } from '@/utils/datetimeFormatter'
   import {
     getReport
@@ -141,24 +149,26 @@
   })
 
   const steps = [
-    { id: 'inspection_area', label: "Inspection Area" },
-    { id: 'checklist', label: "Checklist" },
-    { id: 'generate', label: "Generate" },
-    { id: 'contacts', label: "Contacts" },
-    { id: 'download', label: "Download" },
+    { id: 'inspection_area', label: 'Inspection Area' },
+    { id: 'checklist', label: 'Checklist' },
+    { id: 'generate', label: 'Generate' },
+    { id: 'download', label: 'Download' },
+    { id: 'contacts', label: 'Contacts' },
+    { id: 'finalized', label: 'Finalized' },
   ]
 
   const stepLoading = reactive({
     inspection_area: false,
     checklist: false,
     generate: false,
+    download: false,
     contacts: false,
-    download: false
+    finalized: false
   })
 
   const goToStep = (step) => {
     if (!steps.some(s => s.id === step)) return
-    
+
     stepLoading[step] = true
     currentStep.value = step
     setTimeout(() => {
