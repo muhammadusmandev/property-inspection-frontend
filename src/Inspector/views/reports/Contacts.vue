@@ -58,17 +58,17 @@
 
                         <!-- CAN SIGN -->
                         <CTableDataCell class="text-center">
-                            <CFormCheck type="checkbox" v-model="contact.can_sign" :disabled="!contact.isEditing" />
+                            <CFormCheck type="checkbox" v-model="contact.can_sign" :disabled="!contact.isEditing || isSignatureSent" />
                         </CTableDataCell>
 
                         <!-- Deliver -->
                         <CTableDataCell class="text-center">
-                            <CFormCheck type="checkbox" v-model="contact.can_deliver" :disabled="!contact.isEditing" />
+                            <CFormCheck type="checkbox" v-model="contact.can_deliver" :disabled="!contact.isEditing || isSignatureSent" />
                         </CTableDataCell>
 
                         <!-- ACTIONS -->
                         <CTableDataCell class="text-center actions-btns">
-                            <div class="d-flex gap-1">
+                            <div v-if="!isSignatureSent" class="d-flex gap-1">
                                 <span class="badge bg-dark" v-if="contact.isEditing && contact.isNew"
                                     @click="saveContact(contact)">
                                     <CIcon icon="cil-save" /> Save
@@ -91,7 +91,7 @@
                     </CTableRow>
 
                     <!-- ADD NEW ROW BUTTON -->
-                    <CTableRow>
+                    <CTableRow v-if="!isSignatureSent">
                         <CTableDataCell colspan="7" class="text-center py-3">
                             <CButton class="px-4 py-1 self-button mx-auto d-inline-block fs-8 btn-hover-primary"
                                 @click="addNewRow">
@@ -103,7 +103,7 @@
                 </CTableBody>
             </CTable>
 
-            <div class="d-flex justify-content-end mt-4">
+            <div v-if="!isSignatureSent" class="d-flex justify-content-end mt-4">
                 <CButton color="primary" class="px-4" :disabled="sending || !canSendReport" @click="sendReport">
                     <CSpinner v-if="sending" size="sm" class="me-2" />
                     <CIcon v-else icon="cil-paper-plane" class="me-2" />
@@ -111,11 +111,19 @@
                     {{ sending ? 'Sending...' : 'Send Report & Signature Requests' }}
                 </CButton>
             </div>
+
+            <div v-else class="d-flex justify-content-end mt-4">
+                <span class="badge bg-success p-2">
+                    <CIcon icon="cil-check-circle" class="me-1" />
+                    Signature Requests Sent
+                </span>
+            </div>
         </div>
     </div>
 
     <div class="d-flex flex-column justify-content-center mt-5 mx-auto" style="width: fit-content" v-else>
-        <h3 class="mb-4 self-color-primary">First generate report to Add Contact For Sign and Report Delivery as Viewer</h3>
+        <h3 class="mb-4 self-color-primary">First generate report to Add Contact For Sign and Report Delivery as Viewer
+        </h3>
         <CButton class="px-4 self-bg-primary self-color-tertiary fs-8 w-auto ms-4 btn-hover-primary"
             @click="handleGoToStep('generate')">
             <CIcon icon="cil-reload" /> Generate Report
@@ -133,6 +141,7 @@
     const contacts = reactive([])
     const route = useRoute()
     const sending = ref(false)
+    const sentForSignature = ref(false)
     const reportId = route.params.id
     const { showToast } = toastNotifications()
     const props = defineProps({ reportData: Object })
@@ -174,6 +183,14 @@
                 backup: {}
             })
         })
+    })
+
+    const isSignatureSent = computed(() => {
+        return sentForSignature.value ||
+            props.reportData?.workflow_step === 'signature_pending' ||
+            props.reportData?.status === 'waiting_for_signature' ||
+            ['pending', 'partially_signed', 'completed']
+                .includes(props.reportData?.signature_status)
     })
 
     function addNewRow() {
@@ -319,6 +336,12 @@
 
             if (response.success === true) {
                 showToast('success', 'Report and signature requests sent successfully!')
+                
+                // Lock contacts if at least one signature request was sent
+                if (contacts.some(contact => contact.can_sign)) {
+                    sentForSignature.value = true
+                }
+
             }
 
         } catch (error) {
