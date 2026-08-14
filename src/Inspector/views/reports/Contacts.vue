@@ -3,7 +3,10 @@
         <div class="d-flex justify-content-between align-items-center mb-4 mt-4 p-4" style="border: 1px solid #e0e0e0">
             <div>
                 <h3>Contacts</h3>
-                <p class="text-secondary fs-7">List of contacts who concern with report</p>
+                <p class="text-secondary fs-7">
+                    List of contacts who concern with report (Signatures & Deliver) <br>
+                    * Note: Contacts cannot be edited or deleted after sending signature requests
+                </p>
             </div>
             <div class="my-3 text-end">
             </div>
@@ -104,7 +107,7 @@
             </CTable>
 
             <div v-if="!isSignatureSent" class="d-flex justify-content-end mt-4">
-                <CButton color="primary" class="px-4" :disabled="sending || !canSendReport" @click="sendReport">
+                <CButton class="px-4 self-button d-inline-block fs-8 btn-hover-primary" :disabled="sending || !canSendReport" @click="sendReport">
                     <CSpinner v-if="sending" size="sm" class="me-2" />
                     <CIcon v-else icon="cil-paper-plane" class="me-2" />
 
@@ -112,8 +115,8 @@
                 </CButton>
             </div>
 
-            <div v-else class="d-flex justify-content-end mt-4">
-                <span class="badge bg-success p-2">
+            <div v-else class="d-flex justify-content-center mt-4">
+                <span class="badge bg-success p-3">
                     <CIcon icon="cil-check-circle" class="me-1" />
                     Signature Requests Sent
                 </span>
@@ -336,7 +339,7 @@
 
             if (response.success === true) {
                 showToast('success', 'Report and signature requests sent successfully!')
-                
+
                 // Lock contacts if at least one signature request was sent
                 if (contacts.some(contact => contact.can_sign)) {
                     sentForSignature.value = true
