@@ -30,7 +30,7 @@ const inspectorRoutes: Array<RouteRecordRaw> = [
         meta: { title: 'Register' }
       },
       {
-        path: '/report-signature/:uuid/:role',
+        path: '/report-signature/:token',
         name: 'report.signature',
         component: () => import('@/inspector/views/reports/ReportSignature.vue'),
         meta: {

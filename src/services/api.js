@@ -65,7 +65,7 @@ export const deleteReport = ({}, id) => axiosInstance.delete(`/reports/${id}`)
 export const updateChecklistItem = (data) => axiosInstance.put(`/update-report-inspection-checklist`, data)
 export const generateReport = ({}, id) => axiosInstance.put(`/generate-report/${id}`)
 export const checkReportStatus = ({}, id) => axiosInstance.get(`/check-report-status/${id}`)
-export const saveReportSignature = (data, id) => axiosInstance.post(`/save-report-signature/${id}`, data)
+export const saveReportSignature = (data, token) => axiosInstance.post(`/save-report-signature/${token}`, data)
 export const sendContactsReport = ({}, id) => axiosInstance.put(`/send-report/${id}`)
 
 // Report Inspection Areas
@@ -83,7 +83,7 @@ export const deleteReportAreaDefect = ({}, id) => axiosInstance.delete(`/report-
 
 // Report Contacts
 export const getReportContacts = ({}, id) => axiosInstance.get(`/list-report-contacts/${id}`)
-export const getReportContact = ({}, id) => axiosInstance.get(`/report-contacts/${id}`)
+export const getReportContact = ({}, token) => axiosInstance.get(`/report-contacts/signature/${token}`)
 export const addReportContact = (data) => axiosInstance.post('/report-contacts', data)
 export const updateReportContact = (data, id) => axiosInstance.put(`/report-contacts/${id}`, data)
 export const deleteReportContact = ({}, id) => axiosInstance.delete(`/report-contacts/${id}`)

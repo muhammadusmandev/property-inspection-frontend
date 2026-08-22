@@ -4,7 +4,7 @@
             <div class="clearfix">
                 <CImage rounded :src="appLogo" alt="Inspexly Logo" width="200" height="150" fluid />
             </div>
-            <h3 class="mt-3 text-capitalize">Signature Report - {{ role }}</h3>
+            <h3 class="mt-3 text-capitalize">Signature Report - {{ reportContact?.contact_type?.replaceAll('_', ' ') }}</h3>
         </div>
         <div class="col-8">
             <CForm class="row g-2 mt-0" @submit.prevent="handleReportSignature">
@@ -64,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-    import { ref, onBeforeMount } from 'vue'
+    import { ref, onBeforeMount, onBeforeUnmount } from 'vue'
     import { useRoute, useRouter } from 'vue-router'
     import { toastNotifications } from '@/composables/toastNotifications'
     import { ButtonSpinner } from '@/components/General/Spinner.vue'
@@ -81,8 +81,7 @@
     const pdfUrl = ref(null)
     const route = useRoute()
     const router = useRouter()
-    const reportContactId = route.params.uuid
-    const role = route.params.role
+    const token = route.params.token
     const { showToast } = toastNotifications()
 
     const { data: reportContactData, execute: execute1 } = useApi(getReportContact, false)
@@ -118,25 +117,40 @@
 
     const signatureTouched = ref(false)
     const signatureError = ref(null)
+    const reportContact = ref(null)
     const reportData = ref([])
 
     onBeforeMount(async () => {
-        await execute1({ pathParams: [reportContactId] })
+        try {
+            await execute1({ pathParams: [token] })
+            
+            reportContact.value = reportContactData.value
+            reportData.value = reportContactData.value?.report
 
-        reportData.value = reportContactData.value.report
+            name.value = reportContactData.value.name
+            email.value = reportContactData.value.email
 
-        pdfUrl.value = import.meta.env.VITE_SERVER_STORAGE_URL + reportData.value.pdf_path
+            pdfUrl.value = import.meta.env.VITE_SERVER_STORAGE_URL + reportData.value.pdf_path
 
-        const canvasEl = canvas.value
+            const canvasEl = canvas.value
 
-        // Resize canvas for HD screens
-        const ratio = Math.max(window.devicePixelRatio || 1, 1)
-        canvasEl.width = canvasEl.offsetWidth * ratio
-        canvasEl.height = canvasEl.offsetHeight * ratio
-        canvasEl.getContext("2d").scale(ratio, ratio)
+            // Resize canvas for HD screens
+            const ratio = Math.max(window.devicePixelRatio || 1, 1)
+            canvasEl.width = canvasEl.offsetWidth * ratio
+            canvasEl.height = canvasEl.offsetHeight * ratio
+            canvasEl.getContext("2d").scale(ratio, ratio)
 
-        signaturePad = new SignaturePad(canvasEl)
+            signaturePad = new SignaturePad(canvasEl)
+        } catch (error) {
+            showToast('error', error?.message || 'Unable to load signature request.')
+        }
     })
+
+    onBeforeUnmount(() => {
+            if (signaturePad) {
+                signaturePad.off()
+            }
+        })
 
     const clearPad = () => {
         signaturePad.clear()
@@ -156,9 +170,8 @@
         const signature = signaturePad.toDataURL("image/png")
 
         formData.signature = signature
-        formData.role = role
 
-        const response = await executeSaveReportSignature({ pathParams: [reportId], payload: formData })
+        const response = await executeSaveReportSignature({ pathParams: [token], payload: formData })
         if(response.success === true){
             showToast('success', 'Report signed successfully!')
             setTimeout(() => {
