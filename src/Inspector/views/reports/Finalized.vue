@@ -256,9 +256,7 @@
 
     // Final signed report
     const signedReportLink = computed(() =>
-        props.reportData?.signed_pdf_download_link ||
-        props.reportData?.signed_download_link ||
-        props.reportData?.signed_pdf_url ||
+        props.reportData?.download_signed_pdf_link ||
         ''
     )
 
