@@ -33,10 +33,10 @@
 
                 <div class="col-6 col-md-3">
                     <div class="stat-card">
-                        <div class="stat-icon text-success bg-success-subtle">
+                        <div class="stat-icon text-info bg-info-subtle">
                             <CIcon icon="cil-check-circle" />
                         </div>
-                        <h3 class="text-success">{{ signedCount }}</h3>
+                        <h3 class="text-info">{{ signedCount }}</h3>
                         <span>Signed</span>
                     </div>
                 </div>
@@ -116,7 +116,7 @@
                             </td>
 
                             <td>
-                                <span v-if="contact.signed_at" class="text-success">
+                                <span v-if="contact.signed_at">
                                     {{ formatDate(contact.signed_at) }}
                                 </span>
                                 <span v-else class="text-secondary">—</span>
@@ -143,7 +143,7 @@
                 <div class="col-md-12">
                     <div class="document-card signed-document">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="document-icon text-success bg-success-subtle">
+                            <div class="document-icon text-info bg-info-subtle">
                                 <CIcon icon="cil-file" size="xl" />
                             </div>
 
@@ -165,13 +165,13 @@
                             </span>
 
                             <div class="d-flex gap-2">
-                                <CButton color="success" size="sm" class="text-white" :disabled="!finalReportAvailable"
+                                <CButton size="sm" class="self-bg-primary self-color-tertiary btn-hover-primary" :disabled="!finalReportAvailable"
                                     @click="downloadReport(signedReportLink)">
                                     <CIcon icon="cil-cloud-download" class="me-1" />
                                     Download
                                 </CButton>
 
-                                <CButton color="success" variant="outline" size="sm" :disabled="!finalReportAvailable"
+                                <CButton color="info" variant="outline" size="sm" class="btn-hover-secondary" :disabled="!finalReportAvailable"
                                     @click="copyFinalReportLink">
                                     <CIcon icon="cil-copy" />
                                     Copy Link
@@ -336,7 +336,7 @@
         }
 
         if (contact.signature_status === 'signed' || contact.signed_at) {
-            return 'bg-success-subtle text-success'
+            return 'bg-info-subtle text-info'
         }
 
         if (contact.signature_status === 'declined') {
