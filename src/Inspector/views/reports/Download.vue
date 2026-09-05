@@ -2,13 +2,13 @@
     <div  v-if="reportData?.locked_at">
       <div class="d-flex justify-content-between align-items-center mb-4 mt-4 p-4" style="border: 1px solid #e0e0e0">
         <div>
-          <h3>Download Report</h3>
-          <p class="text-secondary fs-7">Copy your generated pdf report link or directly download from here.</p>
+          <h3>Download Report (Original Report)</h3>
+          <p class="text-secondary fs-7">Copy your generated pdf report link to share with someone or directly download from here.</p>
         </div>
       </div>
       
       <div class="mt-5 py-5 px-4 border">
-        <CAlert color="info" class="fs-8 py-2 d-inline-block">✓ All steps completed successfully. Your report is ready to download.</CAlert>
+        <CAlert color="info" class="fs-8 py-2 d-inline-block">✓ Report Generated successfully. Your report is ready to download.</CAlert>
         <CCol md="10">
             <CFormLabel :for="downloadLink">Report Download Link</CFormLabel>
             <div class="input-group">
@@ -28,7 +28,7 @@
             </div>
         </CCol>
 
-        <div class="button-group mt-5">
+        <div class="button-group mt-4">
           <CButton class="self-bg-primary self-color-tertiary fs-8 px-4 py-2 w-auto btn-hover-primary" @click="downloadReport" v-if="downloadLink"><CIcon icon="cil-cloud-download" class="text-white" /> Download Report</CButton>
         </div>
       </div>
