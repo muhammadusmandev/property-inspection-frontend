@@ -191,7 +191,7 @@
 
     async function resendCode(params) {
         const { execute: execute1 } = useApi(resendOtp, false)
-        const response1 = await execute1({ payload: { identifier: 'email', email: props.identifierValue } })
+        const response1 = await execute1({ payload: { identifier: 'email', email: props.identifierValue, intent: 'password_reset' } })
 
         if(response1.success === true){
             showToast('success', 'OTP resend successfully!')

@@ -79,7 +79,7 @@
     } = useField('email');
 
     const resetPassword = handleSubmit(async (formData) => {
-        const response = await execute({ payload: { identifier: 'email', email: formData.email } })
+        const response = await execute({ payload: { identifier: 'email', email: formData.email, intent: 'password_reset' } })
 
         if(response.success === true){
             showToast('success', 'OTP send successfully! Check your email.')
