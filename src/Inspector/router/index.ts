@@ -30,6 +30,15 @@ const inspectorRoutes: Array<RouteRecordRaw> = [
         meta: { title: 'Register' }
       },
       {
+        path: '/inspector/auth/reset-password',
+        name: 'inspector.reset_password_via_link',
+        component: () => import('@/inspector/views/auth/ResetPasswordViaLink.vue'),
+        meta: {
+          requiresAuth: false,
+          guest: true
+        }
+      },
+      {
         path: '/report-signature/:token',
         name: 'report.signature',
         component: () => import('@/inspector/views/reports/ReportSignature.vue'),

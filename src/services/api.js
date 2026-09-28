@@ -12,6 +12,8 @@ export const getDashboardData = () => axiosInstance.get('/dashboard')
 export const verifyOtp = (data) => axiosInstance.post('/otp/verify', data)
 export const resendOtp = (data) => axiosInstance.post('/otp/resend', data)
 export const resetPassword = (data) => axiosInstance.post('/forgot-password/reset-password', data)
+export const requestPasswordResetLink = (data) => axiosInstance.post('/forgot-password/request-link', data)
+export const resetPasswordViaLink = (data) => axiosInstance.post('/forgot-password/reset-password-via-link', data)
 
 // Properties
 export const addProperty = (data) => axiosInstance.post('/properties', data)

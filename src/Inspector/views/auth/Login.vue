@@ -17,12 +17,8 @@
                     <CInputGroupText>
                       <CIcon icon="cil-user" />
                     </CInputGroupText>
-                    <CFormInput
-                      placeholder="johndoe@example.com"
-                      autocomplete="email"
-                      v-model="email"
-                      @blur="emailMeta.touched = true; emailValidate()"
-                    />
+                    <CFormInput placeholder="johndoe@example.com" autocomplete="email" v-model="email"
+                      @blur="emailMeta.touched = true; emailValidate()" />
                   </CInputGroup>
                   <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="emailMeta.touched && emailError">
                     <span>* {{ emailError }}</span>
@@ -32,24 +28,28 @@
                     <CInputGroupText>
                       <CIcon icon="cil-lock-locked" />
                     </CInputGroupText>
-                    <CFormInput
-                      type="password"
-                      placeholder="Password"
-                      autocomplete="current-password"
-                      v-model="password"
-                      @blur="passwordMeta.touched = true; passwordValidate()"
-                    />
+                    <CFormInput type="password" placeholder="Password" autocomplete="current-password"
+                      v-model="password" @blur="passwordMeta.touched = true; passwordValidate()" />
                   </CInputGroup>
-                  <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="passwordMeta.touched && passwordError">
+                  <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                    v-if="passwordMeta.touched && passwordError">
                     <span>* {{ passwordError }}</span>
                   </div>
                   <CRow class="mt-4 login-form-btns-row">
-                    <CCol md="6" class="text-start">
-                      <CButton color="primary" class="px-4 self-button fs-8" type="submit" :disabled="btnLoading"> <CIcon icon="cilLockUnlocked" v-if="!btnLoading" /> <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ? 'Processing...' : 'Login' }} </CButton>
+                    <CCol md="3" class="text-start">
+                      <CButton color="primary" class="px-4 self-button fs-8" type="submit" :disabled="btnLoading">
+                        <CIcon icon="cilLockUnlocked" v-if="!btnLoading" />
+                        <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" /> {{ btnLoading ?
+                        'Processing...' : 'Login' }}
+                      </CButton>
                     </CCol>
-                    <CCol md="6" class="text-end forgot-password-btn">
+                    <CCol md="9" class="text-end forgot-password-btn">
                       <CButton color="link" @click="showResetPasswordModal" class="px-0 self-color-primary fs-8">
                         Forgot password?
+                      </CButton>&nbsp;
+                      <CButton color="link" class="px-0 self-color-primary fs-8"
+                        @click="showPasswordResetLinkModal = true">
+                        Reset password via Link
                       </CButton>
                     </CCol>
                   </CRow>
@@ -72,7 +72,8 @@
                   <p class="mb-1">
                     <CIcon icon="cilArrowThickRight" /> Client & Team Collaboration Tools
                   </p>
-                  <CButton as="a" href="/inspector/auth/register" class="mt-4 px-4 self-bg-light-dark self-color-tertiary fs-8">
+                  <CButton as="a" href="/inspector/auth/register"
+                    class="mt-4 px-4 self-bg-light-dark self-color-tertiary fs-8">
                     <CIcon icon="cilUserPlus" /> Create Your Free Account
                   </CButton>
                 </div>
@@ -83,9 +84,12 @@
       </CRow>
     </CContainer>
   </div>
-  <VerifyOTP :visibility="showVerifyOTPModal" :identifierValue="identifierValue" :otpVerificationType="otpVerificationType" @otpVerified="handleOtpVerified" />
-  <NewPassword :visibility="showNewPasswordModal" :identifierValue="identifierValue" :otpVerificationToken="otpVerificationToken" />
+  <VerifyOTP :visibility="showVerifyOTPModal" :identifierValue="identifierValue"
+    :otpVerificationType="otpVerificationType" @otpVerified="handleOtpVerified" />
+  <NewPassword :visibility="showNewPasswordModal" :identifierValue="identifierValue"
+    :otpVerificationToken="otpVerificationToken" />
   <PasswordReset :visibility="showPasswordReset" @otpSent="handleOtpSent(email)" />
+  <RequestPasswordResetLink :visibility="showPasswordResetLinkModal" @linkSent="handlePasswordResetLinkSent" />
 </template>
 
 <script setup>
@@ -98,6 +102,7 @@
   import VerifyOTP from '@/components/Modals/VerifyOTP.vue'
   import PasswordReset from '@/components/Modals/PasswordReset.vue'
   import NewPassword from '@/components/Modals/NewPassword.vue'
+  import RequestPasswordResetLink from '@/components/Modals/RequestPasswordResetLink.vue'
   import { ButtonSpinner } from '@/components/General/Spinner.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import appLogo from '@/assets/images/Inspexly_logo.jpg'
@@ -109,6 +114,7 @@
   const loginError = ref('')
   const showVerifyOTPModal = ref(false)
   const showNewPasswordModal = ref(false)
+  const showPasswordResetLinkModal = ref(false)
   const otpVerificationToken = ref('')
   const showPasswordReset = ref(false)
   const identifierValue = ref('')
@@ -116,30 +122,30 @@
 
   const { loading: btnLoading, data, execute } = useApi(loginUser, false)
 
-  const schema = toTypedSchema( yup.object({
+  const schema = toTypedSchema(yup.object({
     email: yup
-          .string()
-          .email('Invalid email')
-          .required('Email required'),
+      .string()
+      .email('Invalid email')
+      .required('Email required'),
     password: yup
-          .string()
-          .min(8, 'Min 8 characters')
-          .required('Password is required'),
+      .string()
+      .min(8, 'Min 8 characters')
+      .required('Password is required'),
   }))
 
   const { handleSubmit, isSubmitting } = useForm({
     validationSchema: schema
   })
 
-  const { 
-    value: email, 
+  const {
+    value: email,
     errorMessage: emailError,
     validate: emailValidate,
     meta: emailMeta
   } = useField('email');
 
-  const { 
-    value: password, 
+  const {
+    value: password,
     errorMessage: passwordError,
     validate: passwordValidate,
     meta: passwordMeta
@@ -152,29 +158,29 @@
   const submitLoginUser = handleSubmit(async (formData) => {
     const response = await execute({ payload: formData })
 
-    if(response.success === true){
+    if (response.success === true) {
       authStore.setUserData(data.value.user)
       authStore.setToken(data.value.token.text, data.value.token.expires_at)
       showToast('success', 'Logged in successfully!')
-      router.push( '/inspector/dashboard' )
-    } else{
-      if(response.status === 403){
-          if(response.data?.errors?.flag === 'email_non_verified'){
-            // send otp now first
-            const { execute: execute1 } = useApi(resendOtp, false)
-            const response1 = await execute1({ payload: { identifier: 'email', email: formData.email } })
+      router.push('/inspector/dashboard')
+    } else {
+      if (response.status === 403) {
+        if (response.data?.errors?.flag === 'email_non_verified') {
+          // send otp now first
+          const { execute: execute1 } = useApi(resendOtp, false)
+          const response1 = await execute1({ payload: { identifier: 'email', email: formData.email } })
 
-            if(response1.success === true){
-              // display verification modal
-              showVerifyOTPModal.value = true
-              identifierValue.value = formData.email
-              otpVerificationType.value = 'registration'
-            } else{
-              showToast('error', 'Oops! Something went wrong. Failed to generate OTP.')
-            }
-          } else if(response.data?.errors?.flag === 'inactive'){
-            showToast('warning', 'Your account has been deactivated. Contact support for further assistance.')
+          if (response1.success === true) {
+            // display verification modal
+            showVerifyOTPModal.value = true
+            identifierValue.value = formData.email
+            otpVerificationType.value = 'registration'
+          } else {
+            showToast('error', 'Oops! Something went wrong. Failed to generate OTP.')
           }
+        } else if (response.data?.errors?.flag === 'inactive') {
+          showToast('warning', 'Your account has been deactivated. Contact support for further assistance.')
+        }
       }
     }
   })
@@ -182,6 +188,10 @@
   function showResetPasswordModal() {
     // display reset password modal
     showPasswordReset.value = true
+  }
+
+  function handlePasswordResetLinkSent() {
+    showPasswordResetLinkModal.value = false
   }
 
   function handleOtpSent(email) {
@@ -192,7 +202,7 @@
     otpVerificationType.value = 'reset-password'
   }
 
-  function handleOtpVerified(payload){
+  function handleOtpVerified(payload) {
     showVerifyOTPModal.value = false
     // display new password modal
     showNewPasswordModal.value = true
@@ -202,13 +212,13 @@
 </script>
 
 <style scoped>
-  .login-card-group{
-    box-shadow: 6px 15px 35px 8px rgba(0,0,0,0.11);
-    -webkit-box-shadow: 6px 15px 35px 8px rgba(0,0,0,0.11);
-    -moz-box-shadow: 6px 15px 35px 8px rgba(0,0,0,0.11);
+  .login-card-group {
+    box-shadow: 6px 15px 35px 8px rgba(0, 0, 0, 0.11);
+    -webkit-box-shadow: 6px 15px 35px 8px rgba(0, 0, 0, 0.11);
+    -moz-box-shadow: 6px 15px 35px 8px rgba(0, 0, 0, 0.11);
   }
 
-  .text-area-card{
+  .text-area-card {
     max-width: 40%
   }
 
@@ -245,7 +255,7 @@
     color: #d4f6ff;
   }
 
-  .overlay-content .house-icon{
+  .overlay-content .house-icon {
     color: #ffffff;
     border: 3px solid #06c8ff;
     border-radius: 10%;
@@ -253,25 +263,25 @@
   }
 
   @media (max-width: 480px) {
-    .login-card-group{
+    .login-card-group {
       padding: 45px 15px;
     }
 
-    .bg-wrapper{
+    .bg-wrapper {
       padding-top: 40px;
       padding-bottom: 40px;
     }
 
-    .text-area-card{
+    .text-area-card {
       max-width: 100%;
     }
 
-    .login-card-group .login-form-btns-row{
+    .login-card-group .login-form-btns-row {
       flex-direction: column-reverse;
       margin-top: 0px !important;
     }
 
-    .login-card-group .forgot-password-btn{
+    .login-card-group .forgot-password-btn {
       text-align: start !important;
       padding-bottom: 15px;
     }
