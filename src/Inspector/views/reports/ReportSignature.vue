@@ -4,7 +4,7 @@
             <div class="clearfix">
                 <CImage rounded :src="appLogo" alt="Inspexly Logo" width="200" height="150" fluid />
             </div>
-            <h3 class="mt-3 text-capitalize">Signature Report - {{ reportContact?.contact_type?.replaceAll('_', ' ') }}
+            <h3 class="mt-3 text-capitalize">Signature Report {{ reportContact?.contact_type?.replaceAll('_', ' ') }}
             </h3>
         </div>
         <div class="col-8">
@@ -148,15 +148,22 @@
 
     onBeforeMount(async () => {
         try {
-            await execute1({ pathParams: [token] })
+            const response = await execute1({ pathParams: [token] })
+
+            if (response?.status === 422 && response?.data.message === 'This report has already been signed.') {
+                signatureSubmitted.value = true
+                return
+            }
 
             reportContact.value = reportContactData.value
             reportData.value = reportContactData.value?.report
 
-            name.value = reportContactData.value.name
-            email.value = reportContactData.value.email
+            name.value = reportContactData.value?.name || ''
+            email.value = reportContactData.value?.email || ''
 
-            pdfUrl.value = import.meta.env.VITE_SERVER_STORAGE_URL + reportData.value.pdf_path
+            pdfUrl.value = reportData.value?.pdf_path
+                ? import.meta.env.VITE_SERVER_STORAGE_URL + reportData.value.pdf_path
+                : null
 
             const canvasEl = canvas.value
 
