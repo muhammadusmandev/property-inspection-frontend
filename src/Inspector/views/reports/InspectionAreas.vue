@@ -45,7 +45,8 @@
               </CDropdownToggle>
               <CDropdownMenu placement="bottom-end">
                 <CDropdownItem class="btn-hover-secondary" @click="handleShowUpdateModal(area.id)">Edit</CDropdownItem>
-                <CDropdownItem class="btn-hover-secondary" @click="handleShowDeleteModal(area.id, 'area')">Delete</CDropdownItem>
+                <CDropdownItem class="btn-hover-secondary" @click="handleShowDeleteModal(area.id, 'area')">Delete
+                </CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           </div>
@@ -147,7 +148,8 @@
                 </p>
               </CTableDataCell>
               <CTableDataCell style="width: 10%;" class="fs-8 text-secondary">
-                <span class="badge bg-dark form-record-edit-btn" style="cursor: pointer;" @click="handleShowDefectUpdateModal(defect.id)">
+                <span class="badge bg-dark form-record-edit-btn" style="cursor: pointer;"
+                  @click="handleShowDefectUpdateModal(defect.id)">
                   <CIcon icon="cil-pen" />
                 </span><br>
                 <span class="badge bg-danger mt-1 form-record-delete-btn" style="cursor: pointer;"
@@ -293,16 +295,39 @@
     showImagesUpload.value = true
   }
 
+  function handleSuccessfulUpdate(message, updateCallback) {
+    showToast('success', message)
+
+    updateCallback?.()
+
+    deleteBtnLoading.value = false
+    uploadBtnLoading.value = false
+    showDeleteModal.value = false
+    selectedImages.value = []
+  }
+
   async function handleDeleteResource() {
-    if (deleteResource === "area") {
-      deleteBtnLoading.value = true
+    deleteBtnLoading.value = true
+
+    if (deleteResource.value === "area") {
       const response = await execute2({ pathParams: [deleteAreaId.value] })
 
       if (response.success === true) {
-        showToast('success', 'Inspection area deleted successfully! Wait redirecting...')
-        setTimeout(() => {
-          window.location.reload()
-        }, 2000)
+        handleSuccessfulUpdate(
+          'Inspection area deleted successfully!',
+          () => {
+            const index = props.reportData.areas.findIndex(
+              area => area.id === deleteAreaId.value
+            )
+
+            if (index !== -1) {
+              props.reportData.areas.splice(index, 1)
+            }
+
+            deleteAreaId.value = null
+            deleteResource.value = ''
+          }
+        )
       } else {
         deleteAreaId.value = null
         deleteResource.value = ''
@@ -314,10 +339,19 @@
       const response = await executeDeleteAreaDefect({ pathParams: [deleteAreaDefectId.value] })
 
       if (response.success === true) {
-        showToast('success', 'Inspection area defect deleted successfully! Wait redirecting...')
-        setTimeout(() => {
-          window.location.reload()
-        }, 2000)
+        handleSuccessfulUpdate(
+          'Inspection area defect deleted successfully!',
+          () => {
+            props.reportData.areas.forEach(area => {
+              area.defects = area.defects.filter(
+                defect => defect.id !== deleteAreaDefectId.value
+              )
+            })
+
+            deleteAreaDefectId.value = null
+            deleteResource.value = ''
+          }
+        )
       } else {
         deleteAreaDefectId.value = null
         deleteResource.value = ''
@@ -354,11 +388,26 @@
     const response = await executeDeleteMedia({ pathParams: [mediaId] })
 
     if (response.success === true) {
-      const msg = (resource === 'area' ? 'Inspection area photo deleted successfully! Wait redirecting...' : 'Inspection area defect photo deleted successfully! Wait redirecting...');
-      showToast('success', msg)
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
+      handleSuccessfulUpdate(
+        resource === 'area'
+          ? 'Inspection area photo deleted successfully!'
+          : 'Inspection area defect photo deleted successfully!',
+        () => {
+          props.reportData.areas.forEach(area => {
+            if (resource === 'area') {
+              area.media = area.media.filter(
+                image => image.id !== mediaId
+              )
+            } else {
+              area.defects.forEach(defect => {
+                defect.images = defect.images.filter(
+                  image => image.id !== mediaId
+                )
+              })
+            }
+          })
+        }
+      )
     } else {
       showToast('error', 'Oops! Something went wrong!')
     }
@@ -372,7 +421,7 @@
     emit('goToStep', step)
   }
 
-  function createServerImageURL(path){
+  function createServerImageURL(path) {
     return storageURL(path)
   }
 </script>

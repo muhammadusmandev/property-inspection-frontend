@@ -235,15 +235,35 @@
     showAddInspectionArea.value = true
   }
 
+  const dt = ref(null)
+
   async function handleDeleteArea(){
     deleteBtnLoading.value = true
-    const response = await execute1({ pathParams: [deleteAreaId.value]})
+    const areaId = deleteAreaId.value
+    const response = await execute1({ pathParams: [areaId]})
 
     if(response.success === true){
-      showToast('success', 'Inspection area deleted successfully! Wait redirecting...')
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
+      areas.value = areas.value.filter(area => area.id !== areaId)
+
+      // Update total records
+      totalRecords.value = Math.max(0, totalRecords.value - 1)
+
+      // Close modal and reset ID
+      showDeleteModal.value = false
+      deleteAreaId.value = null
+      deleteBtnLoading.value = false
+
+      showToast('success', 'Inspection area deleted successfully!')
+
+      // Load previous page if current page becomes empty
+      if (areas.value.length === 0 && totalRecords.value > 0) {
+        const currentFirst = dt.value?.first ?? 0
+
+        if (currentFirst > 0) {
+          const previousFirst = Math.max(0, currentFirst - perPage.value)
+          await loadLazyAreas({ first: previousFirst, rows: perPage.value})
+        }
+      }
     } else{
       deleteAreaId.value = null
       deleteBtnLoading.value = false

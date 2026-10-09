@@ -235,15 +235,33 @@
     showDeleteModal.value = true
   }
 
+  const dt = ref(null)
+
   async function handleDeleteTemplate(){
     deleteBtnLoading.value = true
-    const response = await execute1({ pathParams: [deleteTemplateId.value]})
+    const templateId = deleteTemplateId.value
+    const response = await execute1({ pathParams: [templateId]})
 
     if(response.success === true){
-      showToast('success', 'Template deleted successfully! Wait redirecting...')
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
+      templates.value = templates.value.filter(template => template.id !== templateId)
+      totalRecords.value = Math.max(0, totalRecords.value - 1)
+
+      showDeleteModal.value = false
+      deleteTemplateId.value = null
+      deleteBtnLoading.value = false
+
+      showToast('success', 'Template deleted successfully!')
+
+      // Load previous page if current page becomes empty
+      if (templates.value.length === 0 && totalRecords.value > 0) {
+        const currentFirst = dt.value?.first ?? 0
+
+        if (currentFirst > 0) {
+          const previousFirst = Math.max(0, currentFirst - perPage.value)
+
+          await loadLazyTemplates({first: previousFirst, rows: perPage.value})
+        }
+      }
     } else{
       deleteTemplateId.value = null
       deleteBtnLoading.value = false
