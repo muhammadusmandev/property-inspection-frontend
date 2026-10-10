@@ -275,10 +275,23 @@
     const response = await execute1({ pathParams: [deleteReportId.value] })
 
     if (response.success === true) {
-      showToast('success', 'Report deleted successfully! Wait redirecting...')
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
+      reports.value = reports.value.filter(report => report.id !== deleteReportId.value)
+
+      totalRecords.value = Math.max(0, totalRecords.value - 1)
+
+      // If the current page becomes empty, load the previous page.
+      if (reports.value.length === 0 && totalRecords.value > 0) {
+        await loadLazyReports({
+          first: Math.max(0, Math.ceil(totalRecords.value / perPage.value) - 1) * perPage.value,
+          rows: perPage.value
+        })
+      }
+
+      showToast('success', 'Report deleted successfully!')
+
+      showDeleteModal.value = false
+      deleteReportId.value = null
+      deleteBtnLoading.value = false
     } else {
       deleteReportId.value = null
       deleteBtnLoading.value = false

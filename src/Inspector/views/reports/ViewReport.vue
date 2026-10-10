@@ -45,7 +45,7 @@
           <!-- Step 1 -->
           <div v-if="currentStep === 'inspection_area'" class="content-step active">
             <InspectionAreasSkeleton v-if="stepLoading.inspection_area" />
-            <InspectionAreas v-else :reportData="reportData" @goToStep="goToStep" />
+            <InspectionAreas v-else :reportData="reportData" :refreshReportData="refreshReportData" @goToStep="goToStep" />
           </div>
         
           <!-- Step 2 -->
@@ -123,6 +123,10 @@
     await execute1({ pathParams: [reportId] })
     setupPageFieldsData();
   })
+
+  async function refreshReportData() {
+    await execute1({ pathParams: [reportId] })
+  }
 
   function setupPageFieldsData() {
     pageHeading.value = reportData.value.title

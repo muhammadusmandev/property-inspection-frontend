@@ -236,7 +236,7 @@
   const reportId = route.params.id
   const { showToast } = toastNotifications()
   const emit = defineEmits(['goToStep'])
-  const props = defineProps({ reportData: Object })
+  const props = defineProps({ reportData: Object, refreshReportData: Function })
 
   const { execute: execute2 } = useApi(deleteReportInspectionArea, false)
   const { execute: executeUploadImages } = useApi(uploadReportInspectionAreaImages, false)
@@ -373,10 +373,15 @@
     const response = await executeUploadImages({ payload: formData, config: { isMultipart: true } })
 
     if (response.success === true) {
-      showToast('success', 'Inspection area photos uploaded successfully! Wait redirecting...')
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
+      await props.refreshReportData()
+
+      handleSuccessfulUpdate(
+        'Inspection area photos uploaded successfully!',
+        () => {
+          refAreaIdForImages.value = ''
+          showImagesUpload.value = false
+        }
+      )
     } else {
       refAreaIdForImages.value = null
       uploadBtnLoading.value = false
