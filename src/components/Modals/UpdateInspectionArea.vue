@@ -136,7 +136,7 @@
         meta: itemsMeta
     } = useField('items');
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'areaUpdated'])
 
     watch(
         () => props.areaId,
@@ -168,10 +168,10 @@
         const response = await execute2({ pathParams: [props.areaId], payload: formData })
 
         if(response.success === true){
-            showToast('success', 'Area updated successfully! Wait redirecting...')
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Area updated successfully!')
+            emit('areaUpdated', response.data)
+
+            closeModal()
         } else{
             showToast('error', 'Oops! Something went wrong. Failed to update area.')
         }

@@ -137,7 +137,7 @@
         meta: areasMeta
     } = useField('areas');
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'templateUpdated'])
 
     watch(
         () => props.templateId,
@@ -169,10 +169,10 @@
         const response = await execute2({ pathParams: [props.templateId], payload: formData })
 
         if(response.success === true){
-            showToast('success', 'Template updated successfully! Wait redirecting...')
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Template updated successfully!')
+            emit('templateUpdated', response.data)
+
+            closeModal()
         } else{
             showToast('error', 'Oops! Something went wrong. Failed to update template.')
         }

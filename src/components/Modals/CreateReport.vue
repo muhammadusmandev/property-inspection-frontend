@@ -215,7 +215,7 @@
         meta: templateMeta
     } = useField('template_id');
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'report-created'])
 
     watch(() => props.visibility, (visible) => {
         if (visible) {
@@ -228,12 +228,13 @@
         const response = await execute1({ payload: formData })
 
         if (response.success === true) {
-            showToast('success', 'Report created successfully! Wait redirecting...')
-            if (route.name === 'inspector.reports.list') {
-                setTimeout(() => {
-                    window.location.reload()
-                }, 2000)
-            } else {
+            showToast('success', 'Report created successfully!')
+            console.log(response.data)
+            emit('report-created', response.data)
+
+            closeModal()
+
+            if (route.name !== 'inspector.reports.list') {
                 router.push({ name: 'inspector.reports' })
             }
         } else {

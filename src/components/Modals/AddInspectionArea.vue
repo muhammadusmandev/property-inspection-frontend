@@ -123,7 +123,7 @@
         meta: itemsMeta
     } = useField('items');
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'areaCreated'])
 
     watch(() => props.visibility, (visible) => {
         if (visible) {
@@ -143,10 +143,10 @@
         const response = await execute1({ payload: formData })
 
         if (response.success === true) {
-            showToast('success', 'Item added successfully! Wait redirecting...')
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Inspection area added successfully!')
+            emit('areaCreated', response.data)
+
+            closeModal()
         } else {
             showToast('error', 'Oops! Something went wrong. Failed to add item.')
         }

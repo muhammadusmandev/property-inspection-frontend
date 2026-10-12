@@ -116,8 +116,8 @@
           </Column>
       </DataTable>
   </div>
-  <AddTemplate v-model:visibility="showAddTemplate" />
-  <UpdateTemplate v-model:visibility="showUpdateTemplate" :templateId="updateTemplateId" />
+  <AddTemplate v-model:visibility="showAddTemplate" @templateCreated="handleTemplateCreated" />
+  <UpdateTemplate v-model:visibility="showUpdateTemplate" :templateId="updateTemplateId" @templateUpdated="handleTemplateUpdated" />
   <DeleteWarningModal v-model:visibility="showDeleteModal" :btnLoading="deleteBtnLoading" @confirmedDelete="handleDeleteTemplate" />
 </template>
 
@@ -233,6 +233,30 @@
   function handleShowDeleteModal(templateId) {
     deleteTemplateId.value = templateId
     showDeleteModal.value = true
+  }
+
+  async function handleTemplateCreated(newTemplate) {
+    if (!newTemplate) return
+
+    // Add the new template at the beginning of the table.
+    templates.value.unshift(newTemplate)
+
+    totalRecords.value++
+
+    // Keep only the records allowed on the current page.
+    templates.value = templates.value.slice(0, perPage.value)
+  }
+
+  function handleTemplateUpdated(updatedTemplate) {
+    if (!updatedTemplate) return
+
+    const index = templates.value.findIndex(
+      template => template.id === updatedTemplate.id
+    )
+
+    if (index !== -1) {
+      templates.value[index] = updatedTemplate
+    }
   }
 
   const dt = ref(null)

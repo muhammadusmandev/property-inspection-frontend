@@ -144,7 +144,7 @@
         areaId: Number
     })
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'defectCreated'])
 
     onBeforeMount(() => fetchItems())
 
@@ -254,11 +254,10 @@
         const response = await saveDefect({ payload: payload, config: { isMultipart: true } })
 
         if (response.success) {
-            showToast('success', 'Defect added successfully! Wait Redirecting...')
-            emit('update:visibility', false)
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Defect added successfully!')
+
+            emit('defectCreated', response.data)
+            closeModal()
         } else {
             showToast('error', 'Failed to add defect.')
         }

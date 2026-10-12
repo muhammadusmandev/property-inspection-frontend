@@ -137,7 +137,7 @@
         meta: areasMeta
     } = useField('areas');
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'templateCreated'])
 
     watch(() => props.visibility, (visible) => {
         if (visible) {
@@ -157,10 +157,10 @@
         const response = await execute1({ payload: formData })
 
         if(response.success === true){
-            showToast('success', 'Template added successfully! Wait redirecting...')
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Template added successfully!')
+            emit('templateCreated', response.data)
+
+            closeModal()
         } else{
             showToast('error', 'Oops! Something went wrong. Failed to add template.')
         }

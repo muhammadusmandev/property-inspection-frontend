@@ -116,8 +116,8 @@
           </Column>
       </DataTable>
   </div>
-  <AddInspectionArea v-model:visibility="showAddInspectionArea" />
-  <UpdateInspectionArea v-model:visibility="showUpdateArea" :areaId="updateAreaId" />
+  <AddInspectionArea v-model:visibility="showAddInspectionArea" @areaCreated="handleAreaCreated" />
+  <UpdateInspectionArea v-model:visibility="showUpdateArea" :areaId="updateAreaId" @areaUpdated="handleAreaUpdated" />
   <DeleteWarningModal v-model:visibility="showDeleteModal" :btnLoading="deleteBtnLoading" @confirmedDelete="handleDeleteArea" />
 </template>
 
@@ -233,6 +233,32 @@
 
   function visibleAddInspectionArea() {
     showAddInspectionArea.value = true
+  }
+
+  function handleAreaCreated(newArea) {
+    if (!newArea) return
+
+    // Add the new area to the beginning of the table
+    areas.value.unshift(newArea)
+
+    totalRecords.value++
+
+    // Keep pagination within the configured page size
+    if (areas.value.length > perPage.value) {
+      areas.value.pop()
+    }
+  }
+
+  function handleAreaUpdated(updatedArea) {
+    if (!updatedArea) return
+
+    const index = areas.value.findIndex(
+      area => area.id === updatedArea.id
+    )
+
+    if (index !== -1) {
+      areas.value[index] = updatedArea
+    }
   }
 
   const dt = ref(null)

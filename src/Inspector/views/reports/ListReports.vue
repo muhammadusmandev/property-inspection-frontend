@@ -130,7 +130,7 @@
       </Column>
     </DataTable>
   </div>
-  <CreateReport v-model:visibility="showAddReport" />
+  <CreateReport v-model:visibility="showAddReport" @report-created="handleReportCreated" />
   <DeleteWarningModal v-model:visibility="showDeleteModal" :btnLoading="deleteBtnLoading"
     @confirmedDelete="handleDeleteReport" />
 </template>
@@ -259,6 +259,20 @@
 
   function visibleAddReport() {
     showAddReport.value = true
+  }
+
+  function handleReportCreated(newReport) {
+    if (!newReport) return
+
+    // Add the newly created report at the beginning.
+    reports.value.unshift(newReport)
+
+    totalRecords.value++
+
+    // Keep only the current page size.
+    if (reports.value.length > perPage.value) {
+      reports.value.pop()
+    }
   }
 
   function handleShowDeleteModal(reportId) {

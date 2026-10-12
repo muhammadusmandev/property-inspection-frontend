@@ -183,10 +183,10 @@
     </CButton>
   </div>
 
-  <AddReportInspectionArea v-model:visibility="showAddNewArea" />
-  <AddReportAreaDefects v-model:visibility="showAddAreaDefects" :areaId="defectAreaId" />
-  <UpdateReportInspectionArea v-model:visibility="showUpdateArea" :areaId="updateAreaId" />
-  <UpdateReportAreaDefect v-model:visibility="showUpdateAreaDefect" :defectId="updateDefectId" />
+  <AddReportInspectionArea v-model:visibility="showAddNewArea" @areaCreated="handleAreaCreated" />
+  <AddReportAreaDefects v-model:visibility="showAddAreaDefects" :areaId="defectAreaId" @defectCreated="handleDefectCreated" />
+  <UpdateReportInspectionArea v-model:visibility="showUpdateArea" :areaId="updateAreaId" @areaUpdated="handleAreaUpdated" />
+  <UpdateReportAreaDefect v-model:visibility="showUpdateAreaDefect" :defectId="updateDefectId" @defectUpdated="handleDefectUpdated" />
   <DeleteWarningModal v-model:visibility="showDeleteModal" :btnLoading="deleteBtnLoading"
     @confirmedDelete="handleDeleteResource" />
   <MultipleImagesSelector v-model:visibility="showImagesUpload" @images-selected="onImagesSelected"
@@ -415,6 +415,71 @@
       )
     } else {
       showToast('error', 'Oops! Something went wrong!')
+    }
+  }
+
+  function handleDefectCreated(newDefect) {
+    if (!newDefect) return
+
+    const area = props.reportData.areas.find(
+      area => area.id === defectAreaId.value
+    )
+
+    if (!area) return
+
+    if (!area.defects) {
+      area.defects = []
+    }
+
+    area.defects.unshift(newDefect)
+  }
+
+  function handleDefectUpdated(updatedDefect) {
+    if (!updatedDefect) return
+
+    props.reportData.areas.forEach(area => {
+      const index = area.defects?.findIndex(
+        defect => defect.id === updatedDefect.id
+      )
+
+      if (index !== undefined && index !== -1) {
+        area.defects.splice(index, 1, updatedDefect)
+      }
+    })
+  }
+
+  function handleAreaCreated(newArea) {
+    if (!newArea) return
+
+    if (!props.reportData.areas) {
+      props.reportData.areas = []
+    }
+
+    // Initialize nested collections if not returned by API
+    newArea.defects = newArea.defects ?? []
+    newArea.media = newArea.media ?? []
+    newArea.items = newArea.items ?? []
+
+    props.reportData.areas.unshift(newArea)
+  }
+
+  function handleAreaUpdated(updatedArea) {
+    if (!updatedArea) return
+
+    const index = props.reportData.areas.findIndex(
+      area => area.id === updatedArea.id
+    )
+
+    if (index !== -1) {
+      // Preserve existing defects and media if API doesn't return them
+      const existingArea = props.reportData.areas[index]
+
+      props.reportData.areas.splice(index, 1, {
+        ...existingArea,
+        ...updatedArea,
+        defects: updatedArea.defects ?? existingArea.defects,
+        media: updatedArea.media ?? existingArea.media
+      })
     }
   }
 

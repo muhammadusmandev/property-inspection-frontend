@@ -137,7 +137,7 @@
     const props = defineProps({
         visibility: Boolean
     })
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'areaCreated'])
     const router = useRouter()
     const route = useRoute()
 
@@ -236,8 +236,11 @@
         const response = await addArea({ payload })
 
         if (response.success) {
-            showToast('success', 'Report inspection area added!')
-            setTimeout(() => window.location.reload(), 2000)
+            showToast('success', 'Inspection area added successfully!')
+            emit('areaCreated', response.data)
+
+            // Close and reset modal
+            closeModal()
         } else {
             showToast('error', 'Failed to add inspection area.')
         }

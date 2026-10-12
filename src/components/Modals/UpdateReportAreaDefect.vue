@@ -124,6 +124,7 @@
         <div class="d-grid mt-4 mb-3">
           <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1 btn-hover-primary" type="submit" :disabled="btnLoading">
             <CIcon icon="cilBug" v-if="!btnLoading" /> 
+            <ButtonSpinner v-if="btnLoading" size="small" bgColor="#000000" />
             {{ btnLoading ? 'Updating...' : 'Update Defect' }}
           </CButton>
           <CButton color="danger" class="px-4 py-2 text-white w-75 mx-auto mt-2 btn-hover-secondary" @click="closeModal">
@@ -155,7 +156,7 @@
         defectId: Number,
     })
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'defectUpdated'])
 
     onBeforeMount(() => fetchItems())
 
@@ -267,11 +268,11 @@
         const response = await updateDefect({ pathParams: [props.defectId], payload: payload, config: { isMultipart: true } })
 
         if (response.success) {
-            showToast('success', 'Defect updated successfully! Wait Redirecting...')
-            emit('update:visibility', false)
-            setTimeout(() => {
-                window.location.reload()
-            }, 2000)
+            showToast('success', 'Defect updated successfully!')
+            emit('defectUpdated', response.data)
+
+            // Close modal
+            closeModal()
         } else {
             showToast('error', 'Failed to update defect.')
         }
@@ -293,6 +294,11 @@
     }
 
     function closeModal() {
+        selectedImages.value = []
+        previewImages.value = []
+        showImagesUpload.value = false
+        resetImages.value++
+
         emit('update:visibility', false)
     }
 

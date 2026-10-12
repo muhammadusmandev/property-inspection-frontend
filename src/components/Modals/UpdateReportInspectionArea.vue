@@ -181,10 +181,10 @@
     const { value: description, errorMessage: descriptionError, validate: descriptionValidate, meta: descriptionMeta } = useField('description')
     const { value: items, errorMessage: itemsError, validate: itemsValidate, meta: itemsMeta } = useField('items')
 
-    const emit = defineEmits(['update:visibility'])
+    const emit = defineEmits(['update:visibility', 'areaUpdated'])
 
-    watch(() => props.areaId, async (newId) => {
-        if(newId && newId > 0) {
+    watch(() => props.visibility, async (visible) => {
+        if (visible && props.areaId > 0) {
             await execute({ pathParams: [props.areaId] })
             setupPageFieldsData()
         }
@@ -209,12 +209,20 @@
     }
 
     const handleUpdateArea = handleSubmit(async (formData) => {
-        const response = await executeUpdate({ pathParams: [props.areaId], payload: formData })
-        if(response.success) {
-            showToast('success', 'Area updated successfully! Wait redirecting...')
-            setTimeout(() => window.location.reload(), 2000)
+        const response = await executeUpdate({
+            pathParams: [props.areaId],
+            payload: formData
+        })
+
+        if (response.success === true) {
+            showToast('success', 'Inspection area updated successfully!')
+            emit('areaUpdated', response.data)
+
+            // Close modal
+            closeModal()
+
         } else {
-            showToast('error', 'Failed to update area!')
+            showToast('error', 'Failed to update inspection area!')
         }
     })
 
