@@ -49,10 +49,9 @@
                                 </CInputGroupText>
                                 <CFormSelect v-model="type" @blur="typeMeta.touched = true; typeValidate()">
                                     <option value="">Choose ...</option>
-                                    <option value="inspection">Inspection</option>
-                                    <option value="inventory">Inventory</option>
-                                    <option value="check-out">Check Out</option>
-                                    <option value="check-in">Check In</option>
+                                    <option v-for="item in inspectionTypes" :key="item.value" :value="item.value">
+                                        {{ item.label }}
+                                    </option>
                                 </CFormSelect>
                             </CInputGroup>
                             <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
@@ -137,6 +136,33 @@
     const { data: properties, execute } = useApi(getProperties, false)
     const { loading: btnLoading, execute: execute1 } = useApi(addReport, false)
     const { data: templates, execute: execute2 } = useApi(getTemplates, false)
+
+    const inspectionTypes = [
+        { value: 'inspection', label: 'General / Custom Inspection' },
+        { value: 'check-in', label: 'Check-In Inspection' },
+        { value: 'inventory', label: 'Inventory' },
+        { value: 're-inspection', label: 'Re-Inspection' },
+        { value: 'check-out', label: 'Check-Out Inspection' },
+        { value: 'property-damage-report', label: 'Property Damage Report' },
+        { value: 'property-showing-report', label: 'Property Showing Report' },
+        { value: 'commercial-property-inspection', label: 'Commercial Property Inspection' },
+        { value: 'general-home-inspection', label: 'General Home Inspection' },
+        { value: 'pre-purchase-inspection', label: 'Pre-Purchase Inspection' },
+        { value: 'pre-listing-inspection', label: 'Pre-Listing Inspection' },
+        { value: 'final-walkthrough', label: 'Final Walkthrough' },
+        { value: 'buyer-walkthrough', label: 'Buyer Walkthrough' },
+        { value: 'listing-condition-report', label: 'Listing Condition Report' },
+        { value: 'new-construction-inspection', label: 'New Construction Inspection' },
+        { value: 'pre-drywall-inspection', label: 'Pre-Drywall Inspection' },
+        { value: 'phase-inspection', label: 'Phase Inspection' },
+        { value: '11-month-warranty-inspection', label: '11-Month Warranty Inspection' },
+        { value: 'roof-inspection', label: 'Roof Inspection' },
+        { value: 'foundation-inspection', label: 'Foundation Inspection' },
+        { value: 'termite-wdo-inspection', label: 'Termite / WDO Inspection' },
+        { value: 'sewer-scope-inspection', label: 'Sewer Scope Inspection' },
+        { value: 'radon-testing', label: 'Radon Testing' },
+        { value: 'mold-inspection', label: 'Mold Inspection' },
+    ]
 
     const schema = toTypedSchema(yup.object({
         title: yup
