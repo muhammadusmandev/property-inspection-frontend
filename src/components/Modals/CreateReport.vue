@@ -94,6 +94,114 @@
                             <span>* {{ reportDateError }}</span>
                         </div>
                     </CCol>
+
+                    <CCol xs="10" class="mx-auto mt-2">
+                        <CFormLabel :for="occupancy_status" class="text-start mb-2">
+                            Property Occupancy Status
+                        </CFormLabel>
+                    
+                        <CInputGroup class="mb-3">
+                            <CInputGroupText>
+                                <CIcon icon="cil-house" />
+                            </CInputGroupText>
+                    
+                            <CFormSelect v-model="occupancy_status">
+                                <option value="">Choose ...</option>
+                                <option value="vacant">Vacant</option>
+                                <option value="owner-occupied">Owner Occupied</option>
+                                <option value="tenant-occupied">Tenant Occupied</option>
+                                <option value="under-construction">Under Construction</option>
+                                <option value="unknown">Unknown</option>
+                            </CFormSelect>
+                        </CInputGroup>
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="occupancyStatusMeta.touched && occupancyStatusError">
+                            <span>* {{ occupancyStatusError }}</span>
+                        </div>
+                    </CCol>
+                    
+                    <CCol xs="10" class="mx-auto mt-2">
+                        <CFormLabel :for="access_instructions" class="text-start mb-2">
+                            Access Instructions
+                        </CFormLabel>
+                    
+                        <CFormTextarea v-model="access_instructions" placeholder="Enter property access instructions..." rows="2" />
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="accessInstructionsMeta.touched && accessInstructionsError">
+                            <span>* {{ accessInstructionsError }}</span>
+                        </div>
+                    </CCol>
+                    
+                    <CCol xs="10" class="mx-auto mt-3">
+                        <CFormLabel :for="key_location" class="text-start mb-2">
+                            Location of Keys
+                        </CFormLabel>
+                    
+                        <CFormInput v-model="key_location" placeholder="e.g. Kitchen drawer, lockbox, front desk..." />
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="keyLocationMeta.touched && keyLocationError">
+                            <span>* {{ keyLocationError }}</span>
+                        </div>
+                    </CCol>
+                    
+                    <CCol xs="10" class="mx-auto mt-3">
+                        <CFormLabel :for="key_return_instructions" class="text-start mb-2">
+                            Key Return Instructions
+                        </CFormLabel>
+                    
+                        <CFormTextarea v-model="key_return_instructions" placeholder="Enter key return instructions..." rows="2" />
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="keyReturnInstructionsMeta.touched && keyReturnInstructionsError">
+                            <span>* {{ keyReturnInstructionsError }}</span>
+                        </div>
+                    </CCol>
+                    
+                    <CRow class="col-10 mx-auto justify-content-between">
+                        <CCol xs="6" class="mt-3 ps-0">
+                            <CFormLabel :for="scheduled_date" class="text-start mb-2">
+                                Scheduled Inspection Date
+                            </CFormLabel>
+                    
+                            <CInputGroup class="mb-3">
+                                <CInputGroupText><CIcon icon="cil-calendar" /></CInputGroupText>
+                    
+                                <Datepicker class="form-control p-0 border-0" placeholder="Select date" :enable-time-picker="false"
+                                    :hide-input-icon="true" v-model="scheduled_date" />
+                            </CInputGroup>
+                            <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="scheduledDateMeta.touched && scheduledDateError">
+                                <span>* {{ scheduledDateError }}</span>
+                            </div>
+                        </CCol>
+                    
+                        <CCol xs="6" class="mt-3 pe-0">
+                            <CFormLabel :for="scheduled_time" class="text-start mb-2">
+                                Scheduled Start Time
+                            </CFormLabel>
+                    
+                            <CInputGroup class="mb-3">
+                                <CInputGroupText>
+                                    <CIcon icon="cil-calendar" />
+                                </CInputGroupText>
+                    
+                                <CFormInput v-model="scheduled_time" type="time" />
+                            </CInputGroup>
+                            <div class="form-field-error d-inline-block mt-0 mx-2 w-auto" v-if="scheduledTimeMeta.touched && scheduledTimeError">
+                                <span>* {{ scheduledTimeError }}</span>
+                            </div>
+                        </CCol>
+                    </CRow>
+                    
+                    <CCol xs="10" class="mx-auto mt-3">
+                        <CFormLabel :for="special_instructions" class="text-start mb-2">
+                            Special Instructions
+                        </CFormLabel>
+                    
+                        <CFormTextarea v-model="special_instructions" placeholder="Any additional instructions or important information..."
+                            rows="3" />
+                        <div class="form-field-error d-inline-block mt-0 mx-2 w-auto"
+                            v-if="specialInstructionsMeta.touched && specialInstructionsError">
+                            <span>* {{ specialInstructionsError }}</span>
+                        </div>
+                    </CCol>
                 </CCol>
                 <div class="d-grid mt-3 mb-3">
                     <CButton color="primary" class="px-4 py-2 self-button w-75 mx-auto mt-1 btn-hover-primary" type="submit"
@@ -186,6 +294,27 @@
             .typeError('Template must be a number')
             .integer('Template must be an integer')
             .required('Template is required'),
+        occupancy_status: yup
+            .string()
+            .nullable(),
+        access_instructions: yup
+            .string()
+            .nullable(),
+        key_location: yup
+            .string()
+            .nullable(),
+        key_return_instructions: yup
+            .string()
+            .nullable(),
+        scheduled_date: yup
+            .date()
+            .nullable(),
+        scheduled_time: yup
+            .string()
+            .nullable(),
+        special_instructions: yup
+            .string()
+            .nullable(),
     }))
 
     onBeforeMount(async () => {
@@ -202,7 +331,14 @@
             property_id: '',
             type: '',
             report_date: '',
-            template_id: ''
+            template_id: '',
+            occupancy_status: '',
+            access_instructions: '',
+            key_location: '',
+            key_return_instructions: '',
+            scheduled_date: null,
+            scheduled_time: '',
+            special_instructions: '',
         }
     })
 
@@ -241,6 +377,55 @@
         meta: templateMeta
     } = useField('template_id');
 
+    const {
+        value: occupancy_status,
+        errorMessage: occupancyStatusError,
+        validate: occupancyStatusValidate,
+        meta: occupancyStatusMeta
+    } = useField('occupancy_status');
+
+    const {
+        value: access_instructions,
+        errorMessage: accessInstructionsError,
+        validate: accessInstructionsValidate,
+        meta: accessInstructionsMeta
+    } = useField('access_instructions');
+
+    const {
+        value: key_location,
+        errorMessage: keyLocationError,
+        validate: keyLocationValidate,
+        meta: keyLocationMeta
+    } = useField('key_location');
+
+    const {
+        value: key_return_instructions,
+        errorMessage: keyReturnInstructionsError,
+        validate: keyReturnInstructionsValidate,
+        meta: keyReturnInstructionsMeta
+    } = useField('key_return_instructions');
+
+    const {
+        value: scheduled_date,
+        errorMessage: scheduledDateError,
+        validate: scheduledDateValidate,
+        meta: scheduledDateMeta
+    } = useField('scheduled_date');
+
+    const {
+        value: scheduled_time,
+        errorMessage: scheduledTimeError,
+        validate: scheduledTimeValidate,
+        meta: scheduledTimeMeta
+    } = useField('scheduled_time');
+
+    const {
+        value: special_instructions,
+        errorMessage: specialInstructionsError,
+        validate: specialInstructionsValidate,
+        meta: specialInstructionsMeta
+    } = useField('special_instructions');
+
     const emit = defineEmits(['update:visibility', 'report-created'])
 
     watch(() => props.visibility, (visible) => {
@@ -251,11 +436,16 @@
 
     const newReport = handleSubmit(async (formData) => {
         formData.report_date = dateTimeToDateISO(formData.report_date)
+        if (formData.scheduled_date) {
+            formData.scheduled_date = dateTimeToDateISO(formData.scheduled_date);
+        } else {
+            formData.scheduled_date = null;
+        }
+
         const response = await execute1({ payload: formData })
 
         if (response.success === true) {
             showToast('success', 'Report created successfully!')
-            console.log(response.data)
             emit('report-created', response.data)
 
             closeModal()
