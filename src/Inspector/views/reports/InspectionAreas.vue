@@ -205,8 +205,6 @@
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import {
-    getReport,
-    updateReport,
     deleteReportInspectionArea,
     uploadReportInspectionAreaImages,
     deleteMedia,

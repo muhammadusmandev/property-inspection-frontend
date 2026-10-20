@@ -119,8 +119,10 @@
         <template #body="{ data }">
           <div class="d-flex gap-1">
             <span class="badge bg-dark form-record-edit-btn" @click="handleShowUpdate(data.id)">
-              <CIcon icon="cil-magnifying-glass" /> OR
               <CIcon icon="cil-pen" />
+            </span>
+            <span class="badge bg-dark form-record-edit-btn" @click="handleManageReport(data.id)">
+              <CIcon icon="cil-magnifying-glass" />
             </span>
             <span class="badge bg-danger form-record-delete-btn" @click="handleShowDeleteModal(data.id)">
               <CIcon icon="cil-x" />
@@ -131,6 +133,7 @@
     </DataTable>
   </div>
   <CreateReport v-model:visibility="showAddReport" @report-created="handleReportCreated" />
+  <UpdateReport v-model:visibility="showUpdateReport" :reportId="selectedReport" @report-updated="handleReportUpdated" />
   <DeleteWarningModal v-model:visibility="showDeleteModal" :btnLoading="deleteBtnLoading"
     @confirmedDelete="handleDeleteReport" />
 </template>
@@ -144,6 +147,7 @@
   import { toTypedSchema } from '@vee-validate/yup'
   import { useApi } from '@/composables/useApi'
   import CreateReport from '@/components/Modals/CreateReport.vue'
+  import UpdateReport from '@/components/Modals/UpdateReport.vue'
   import DeleteWarningModal from '@/components/Modals/DeleteWarningModal.vue'
   import { toastNotifications } from '@/composables/toastNotifications'
   import PageHeaderSkeleton from '@/components/Skeletons/Common/PageHeaderSkeleton.vue'
@@ -160,6 +164,8 @@
   const btnLoading1 = ref(false)
   const showAddReport = ref(false)
   const showDeleteModal = ref(false)
+  const showUpdateReport = ref(false)
+  const selectedReport = ref(null)
   const deleteBtnLoading = ref(false)
   const deleteReportId = ref(null)
   const { showToast } = toastNotifications()
@@ -275,13 +281,35 @@
     }
   }
 
+  function handleReportUpdated(updatedReport) {
+    if (!updatedReport) return
+
+    const index = reports.value.findIndex(
+      report => report.id === updatedReport.id
+    )
+
+    if (index !== -1) {
+      reports.value[index] = {
+        ...reports.value[index],
+        ...updatedReport
+      }
+    }
+
+    selectedReport.value = null
+  }
+
   function handleShowDeleteModal(reportId) {
     deleteReportId.value = reportId
     showDeleteModal.value = true
   }
 
-  function handleShowUpdate(reportId) {
+  function handleManageReport(reportId) {
     router.push({ name: 'inspector.reports.view', params: { id: reportId } })
+  }
+
+  function handleShowUpdate(reportId) {
+    selectedReport.value = reportId
+    showUpdateReport.value = true
   }
 
   async function handleDeleteReport() {
