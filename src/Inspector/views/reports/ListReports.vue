@@ -71,62 +71,125 @@
         </div>
       </CForm>
     </div>
+
     <DataTable :value="reports" :paginator="true" :rows="perPage" dataKey="id" :lazy="true" :loading="loading"
-      @page="loadLazyReports($event)" :totalRecords="totalRecords" tableStyle="min-width: 50rem" ref="dt">
-      <template
-        #paginatorcontainer="{ first, last, pageCount, page, prevPageCallback, nextPageCallback, totalRecords }">
-        <div class="row items-center gap-4 py-1 px-2 justify-content-between"></div>
+      @page="loadLazyReports($event)" :totalRecords="totalRecords" tableStyle="min-width: 75rem" ref="dt">
+      <template #paginatorcontainer="{ first, last, pageCount, page, prevPageCallback, nextPageCallback, totalRecords }">
         <div class="row align-items-baseline gap-2 py-0 px-2 justify-content-between">
           <CButton @click="prevPageCallback" :disabled="page === 0" id="pagination-item-prev"
             class="px-4 self-bg-light-dark self-color-tertiary fs-6">
-            <CIcon icon="cilCaretLeft" />Prev
+            <CIcon icon="cilCaretLeft" /> Prev
           </CButton>
+    
           <div class="text-color font-medium" id="pagination-item-data">
-            <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
+            <span class="hidden sm:block">
+              Showing {{ first }} to {{ last }} of {{ totalRecords }}
+            </span>
           </div>
+    
           <CButton @click="nextPageCallback" :disabled="page === pageCount - 1" id="pagination-item-next"
-            class="px-4 self-bg-light-dark self-color-tertiary fs-6">Next
+            class="px-4 self-bg-light-dark self-color-tertiary fs-6">
+            Next
             <CIcon icon="cilCaretRight" />
           </CButton>
         </div>
       </template>
-      <Column header="#" headerStyle="width:3rem" style="height: 44px">
+    
+      <Column header="#" headerStyle="width:3rem">
         <template #body="slotProps">
           {{ slotProps.index + 1 }}
         </template>
       </Column>
-      <Column field="title" header="Title" style="height: 44px"></Column>
-      <Column field="property.name" header="Property Name" style="height: 44px"></Column>
-      <Column field="report_date" header="Report Date" style="height: 44px"></Column>
-      <Column header="Report type" style="height: 44px">
+    
+      <!-- Report Information -->
+      <Column header="Report Info" style="min-width: 130px">
         <template #body="{ data }">
-          {{
-          data.type == 'inspection' ? 'Inspection' :
-          data.type == 'inventory' ? 'Inventory' :
-          data.type == 'check-out' ? 'Check out' :
-          data.type == 'check-in' ? 'Check In' : 'N/A'
-          }}
+          <div class="report-table-info">
+            <strong class="d-block text-dark">
+              {{ data.title || 'Untitled Report' }}
+            </strong>
+    
+            <small class="text-body-secondary">
+              {{ data.type ? data.type.replaceAll('-', ' ') : 'N/A' }}
+            </small>
+          </div>
         </template>
       </Column>
-      <Column header="Report Status" style="height: 44px">
+    
+      <!-- Property -->
+      <Column header="Property" style="min-width: 100px">
+        <template #body="{ data }">
+          <div>
+            <small class="d-block">
+              {{ data.property?.name || 'N/A' }}
+            </small>
+          </div>
+        </template>
+      </Column>
+    
+      <!-- Report Dates -->
+      <Column header="Dates" style="min-width: 170px">
+        <template #body="{ data }">
+          <div class="mb-1">
+            <strong class="text-body-secondary">Report:</strong>
+            <small class="ms-1">{{ data.report_date || 'N/A' }}</small>
+          </div>
+    
+          <div>
+            <strong class="text-body-secondary">Scheduled:</strong>
+            <small class="ms-1">{{ data.scheduled_date || 'N/A' }} <span v-if="data.scheduled_time">{{ data.scheduled_time.substring(0, 5) }}</span></small>
+          </div>
+        </template>
+      </Column>
+    
+      <!-- Access Information -->
+      <Column header="Access & Keys" style="min-width: 200px">
+        <template #body="{ data }">
+          <div class="mb-1">
+            <strong class="text-body-secondary">Key Location: </strong>
+            <small>{{ data.key_location || 'Not specified' }}</small>
+          </div>
+    
+          <strong class="text-body-secondary">Key Location: </strong>
+          <small class="text-body-secondary">
+            {{ data.access_instructions
+            ? data.access_instructions
+            : 'No access instructions'
+            }}
+          </small>
+        </template>
+      </Column>
+    
+      <!-- Workflow -->
+      <Column header="Workflow" style="min-width: 150px">
         <template #body="{ data }">
           <span class="badge" :class="statusConfig[data.status]?.class || 'bg-secondary'">
             {{ statusConfig[data.status]?.label || 'N/A' }}
           </span>
         </template>
       </Column>
-      <Column header="Action" style="height: 44px">
+    
+      <!-- Actions -->
+      <Column header="Actions" style="min-width: 245px">
         <template #body="{ data }">
-          <div class="d-flex gap-1">
-            <span class="badge bg-dark form-record-edit-btn" @click="handleShowUpdate(data.id)">
-              <CIcon icon="cil-pen" />
-            </span>
-            <span class="badge bg-dark form-record-edit-btn" @click="handleManageReport(data.id)">
-              <CIcon icon="cil-magnifying-glass" />
-            </span>
-            <span class="badge bg-danger form-record-delete-btn" @click="handleShowDeleteModal(data.id)">
-              <CIcon icon="cil-x" />
-            </span>
+          <div class="d-flex flex-wrap gap-2">
+            <CButton class="px-3 self-bg-light-dark self-color-tertiary fs-8 btn-hover-secondary" size="sm"
+              @click="handleShowUpdate(data.id)">
+              <CIcon icon="cil-pen" class="me-1" />
+              Edit
+            </CButton>
+      
+            <CButton class="px-3 self-bg-primary self-color-tertiary fs-8 btn-hover-primary" size="sm"
+              @click="handleManageReport(data.id)">
+              <CIcon icon="cil-magnifying-glass" class="me-1" />
+              Manage / View
+            </CButton>
+      
+            <CButton class="px-3 bg-danger text-white fs-8 btn-hover-primary" size="sm"
+              @click="handleShowDeleteModal(data.id)">
+              <CIcon icon="cil-x" class="me-1" />
+              Delete
+            </CButton>
           </div>
         </template>
       </Column>
@@ -341,3 +404,19 @@
     }
   }
 </script>
+
+<style scoped>
+  .report-table-info {
+    line-height: 1.5;
+  }
+
+  .report-table-info strong {
+    font-size: 14px;
+    text-transform: capitalize;
+  }
+
+  .report-table-info small {
+    font-size: 12px;
+    text-transform: capitalize;
+  }
+</style>
